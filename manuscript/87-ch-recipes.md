@@ -118,7 +118,7 @@
 /statechart what the user sees when they edit a note offline
 ```
 
-TLA+ 모델에서 생성한 Mermaid statechart를 받습니다. 차트는 규칙을 깨는 상태를 표시하고, 보고서는 그 상태마다 차트를 읽는 사람의 말로 된 가장 짧은 경로를 줍니다. 본문은 제품 흐름만이 아니라 프로토콜과 서비스도 그립니다. 모델이 코드를 설명하면 넘기기 전에 에이전트가 버그 경로마다 실제 코드에서 재현하므로 모델링 오류가 버그로 넘어가지 않습니다. → [`statechart`](verification.md#skill-statechart)
+TLA+ 모델에서 생성한 Mermaid statechart를 받습니다. 차트는 규칙을 깨는 상태를 표시하고, 보고서는 그 상태마다 차트를 읽는 사람의 말로 된 가장 짧은 경로를 줍니다. 모델이 코드를 설명하면 넘기기 전에 에이전트가 버그 경로마다 실제 코드에서 재현하므로 모델링 오류가 버그로 넘어가지 않습니다. 이 스킬은 Lean 4 증명도 보조정리 의존 흐름도와 증명 트리로 컴파일하고, 증명되지 않은 빈틈, 실패하는 단계, 네이티브 코드, 사용자 정의 공리를 표시합니다. → [`statechart`](verification.md#skill-statechart)
 
 **숫자를 올리기 전에 걸러 내기.**
 

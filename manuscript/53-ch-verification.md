@@ -2,7 +2,7 @@
 
 ![원형 비행기가 시험 코스를 나는 것을 타이머로 재고 로봇들이 촬영하고 체크리스트를 확인하는 일러스트. 터미널에 verify: pass, evidence: captured라고 적혀 있다](images/verification.jpg)
 
-측정한 숫자를 그대로 믿으면, 실패한 요청이나 한 번뿐인 실행이 속도 향상으로 남습니다. 앱을 실제로 구동해 동작을 증명하는 스크립트된 방법이 없으면, 에이전트는 "컴파일된다" 이상을 증명하기 어렵습니다. 테스트가 생각한 경우만 검사하는 자리에서는, 경쟁이나 불변식처럼 잘 닿지 않는 속성이 남습니다. 이 장의 여섯 스킬은 그 자리를 다룹니다. `benchmark-checklist`는 성능 숫자를 보고하거나 그 숫자로 행동하기 전에 걸러 냅니다. `create-verification-skill`은 프로젝트 전용 검증(verification) 스킬과 기능 지도를 생성하고, `maintain-verification-skill`은 앱이 바뀜에 따라 낡아 가는 그 지도를 정직하게 유지합니다. `create-formal-verification-skill`은 테스트가 잘 닿지 않는 속성 하나를 형식 검증(formal verification)하는 프로젝트 전용 스킬을 남기고, `maintain-formal-verification-skill`은 그 검사가 덮는 코드가 바뀐 뒤 검증을 코드에 다시 맞춥니다. `statechart`는 TLA+ 모델에서 시스템이 상태 사이를 어떻게 움직이는지를 Mermaid statechart로 그려, 차트를 읽는 사람이 버그를 자기 말로 보게 합니다.
+측정한 숫자를 그대로 믿으면, 실패한 요청이나 한 번뿐인 실행이 속도 향상으로 남습니다. 앱을 실제로 구동해 동작을 증명하는 스크립트된 방법이 없으면, 에이전트는 "컴파일된다" 이상을 증명하기 어렵습니다. 테스트가 생각한 경우만 검사하는 자리에서는, 경쟁이나 불변식처럼 잘 닿지 않는 속성이 남습니다. 이 장의 여섯 스킬은 그 자리를 다룹니다. `benchmark-checklist`는 성능 숫자를 보고하거나 그 숫자로 행동하기 전에 걸러 냅니다. `create-verification-skill`은 프로젝트 전용 검증(verification) 스킬과 기능 지도를 생성하고, `maintain-verification-skill`은 앱이 바뀜에 따라 낡아 가는 그 지도를 정직하게 유지합니다. `create-formal-verification-skill`은 테스트가 잘 닿지 않는 속성 하나를 형식 검증(formal verification)하는 프로젝트 전용 스킬을 남기고, `maintain-formal-verification-skill`은 그 검사가 덮는 코드가 바뀐 뒤 검증을 코드에 다시 맞춥니다. `statechart`는 TLA+ 모델에서 시스템이 상태 사이를 어떻게 움직이는지, 또는 Lean 4 정리가 어떻게 증명되는지를 Mermaid 차트로 그립니다. 차트는 동작이나 증명이 맞는지 정해야 하는 운영자의 말로 씁니다.
 
 안내서가 짚는 전제는 이렇습니다. `prove-it-works` 원칙(principle)은 에이전트가 성공을 보고하기 전에 실제 산출물(artifact)을 확인하게 하고, 사용자의 몫은 "실제 산출물"을 검사할 수 있게 만드는 것입니다. 검증은 대부분의 에이전트 일에서 가장 느린 단계입니다. 대개 사람을 기다리기 때문입니다. 에이전트가 할 수 있게 만들면 병목이 사라지고, 건너뛰면 에이전트를 더 돌려도 확인하지 않은 일만 늘어납니다. UI 변경을 검증하려면 에이전트에게 앱을 구동할 스크립트된 방법이 필요합니다. 프로젝트에 그것이 있으면 좋고 없으면 이 스킬로 만듭니다. 테스트가 잘 닿지 않는 속성, 겹치는 재시도나 순서 어긋난 상태 변화처럼 아무도 구동하지 않는 경로의 버그는 형식 검증 스킬이 맡습니다. 참조와 픽셀 단위로 맞아야 하면 [Visual parity](playbooks-work.md#playbook-visual-parity)가 눈으로 판단하지 않고 언 기준선과 스크린숏을 비교합니다. `poteto-mode`의 UI, IDE, CLI 배포 규칙(non-negotiable)은 cursor-team-kit의 control 스킬(`control-cli`, `control-ui`)을 씁니다. 숫자를 보고하는 자리는 그 규칙과 별개로 `benchmark-checklist`가 먼저입니다. 증명은 스스로 검사할 수 있는 산출물로 달라고 합니다. 실패한 테스트와 그다음 통과한 테스트, 전후 영상, 트레이스, 스크린숏입니다. 수정이 이미 병합됐으면 main에서 같은 검사를 다시 달라고 합니다.
 
@@ -294,7 +294,7 @@
 
 ### 관련 스킬
 
-앱을 사용자처럼 구동해 동작을 증명하는 스킬은 [`create-verification-skill`](#skill-create-verification-skill)입니다. 그 지도를 유지하는 것은 [`maintain-verification-skill`](#skill-maintain-verification-skill)입니다. 이 스킬이 남긴 검사를 코드에 다시 맞추는 것은 [`maintain-formal-verification-skill`](#skill-maintain-formal-verification-skill)입니다. TLA+ 모델의 결과를 차트로 읽는 것은 [`statechart`](#skill-statechart)입니다. 성공을 보고하기 전에 실제 산출물을 확인하라는 원칙(principle)은 [`prove-it-works`](principles.md#skill-principle-prove-it-works)입니다. 스킬을 고르는 가까운 짝은 [`poteto-help`](setup.md#skill-poteto-help)에 있습니다.
+앱을 사용자처럼 구동해 동작을 증명하는 스킬은 [`create-verification-skill`](#skill-create-verification-skill)입니다. 그 지도를 유지하는 것은 [`maintain-verification-skill`](#skill-maintain-verification-skill)입니다. 이 스킬이 남긴 검사를 코드에 다시 맞추는 것은 [`maintain-formal-verification-skill`](#skill-maintain-formal-verification-skill)입니다. TLA+ 모델의 결과나 Lean 4 증명을 차트로 읽는 것은 [`statechart`](#skill-statechart)입니다. 성공을 보고하기 전에 실제 산출물을 확인하라는 원칙(principle)은 [`prove-it-works`](principles.md#skill-principle-prove-it-works)입니다. 스킬을 고르는 가까운 짝은 [`poteto-help`](setup.md#skill-poteto-help)에 있습니다.
 
 ## maintain-formal-verification-skill {#skill-maintain-formal-verification-skill}
 
@@ -385,19 +385,19 @@
 
 ### 관련 스킬
 
-[`create-formal-verification-skill`](#skill-create-formal-verification-skill)이 생성한 검사를 유지합니다. 앱을 사용자처럼 구동하는 스킬의 유지는 [`maintain-verification-skill`](#skill-maintain-verification-skill)입니다. TLA+ 모델에서 시스템이 상태 사이를 어떻게 움직이는지를 차트로 그리는 것은 [`statechart`](#skill-statechart)입니다. 성공을 보고하기 전에 실제 산출물을 확인하라는 원칙(principle)은 [`prove-it-works`](principles.md#skill-principle-prove-it-works)입니다. 스킬을 고르는 가까운 짝은 [`poteto-help`](setup.md#skill-poteto-help)에 있습니다.
+[`create-formal-verification-skill`](#skill-create-formal-verification-skill)이 생성한 검사를 유지합니다. 앱을 사용자처럼 구동하는 스킬의 유지는 [`maintain-verification-skill`](#skill-maintain-verification-skill)입니다. TLA+ 모델에서 시스템이 상태 사이를 어떻게 움직이는지, 또는 Lean 4 증명을 차트로 그리는 것은 [`statechart`](#skill-statechart)입니다. 성공을 보고하기 전에 실제 산출물을 확인하라는 원칙(principle)은 [`prove-it-works`](principles.md#skill-principle-prove-it-works)입니다. 스킬을 고르는 가까운 짝은 [`poteto-help`](setup.md#skill-poteto-help)에 있습니다.
 
 ## statechart {#skill-statechart}
 
-원문: {{src:skills/statechart/SKILL.md}} {{src:skills/statechart/scripts/statechart}} {{src:skills/statechart/scripts/statechart.ts}} {{src:skills/statechart/references/render.md}} {{src:README.md}} {{src:skills/poteto-help/SKILL.md}} {{src:docs/guide/06-verify-and-ship.md}}
+원문: {{src:skills/statechart/SKILL.md}} {{src:skills/statechart/scripts/statechart}} {{src:skills/statechart/scripts/statechart.ts}} {{src:skills/statechart/scripts/lean/Extract.lean}} {{src:skills/statechart/references/render.md}} {{src:README.md}} {{src:skills/poteto-help/SKILL.md}} {{src:docs/guide/06-verify-and-ship.md}}
 
-> 제품 흐름, 프로토콜, 서비스처럼 상태가 바뀌는 시스템의 TLA+ 모델을 검사하고 Mermaid statechart로 그립니다. 보고서는 규칙을 깨는 상태마다 가장 짧은 경로를 줍니다.
+> TLA+ 모델이나 Lean 4 증명을 검사하고 Mermaid로 그립니다. TLA+는 TLC로 규칙을 검사하고 가장 짧은 버그 경로를 보입니다. Lean 4는 보조정리 의존 관계와 증명 트리를 평이한 영어로 그리고, 증명되지 않은 빈틈, 실패하는 단계, 네이티브 코드, 사용자 정의 공리를 표시합니다.
 
 ### 언제 쓰는가
 
-원문의 `description`은 트리거로 `/statechart`, 그리고 버그를 상태를 지나는 경로로 보일 때를 듭니다. `disable-model-invocation: true`입니다. README는 동작을 책임지는 사람이 명세를 읽는 대신 그 동작을 봐야 할 때라고 하고, TLA+ 모델을 검사한 뒤 사용자가 보는 것을 Mermaid statechart로 그리며, 규칙을 깨는 상태를 표시하고 그 상태마다 가장 짧은 경로를 준다고 합니다. `/poteto-help`는 PM이나 디자이너에게 사용자가 보는 것을 TLA+ 모델이 검사한 차트로 보이고, 규칙을 깨는 상태마다 가장 짧은 경로를 주고 싶을 때 이 스킬을 가리킵니다. 본문은 차트를 제품 흐름, 프로토콜, 서비스에 두고, 차트를 읽는 사람이 동작이 맞는지 정한다고 합니다.
+원문의 `description`이 든 트리거는 `/statechart`입니다. `disable-model-invocation: true`입니다. README는 동작이나 증명을 책임지는 사람이 명세를 읽는 대신 그것을 봐야 할 때라고 하고, TLA+ 모델이나 Lean 4 증명을 검사해 Mermaid로 그리며, 규칙이 깨지는 곳이나 증명되지 않은 빈틈마다 표시하고 그곳마다 가장 짧은 경로를 준다고 합니다. `/poteto-help`는 TLA+ 모델이나 Lean 4 증명을 Mermaid 차트로 보이고, 규칙이 깨지는 곳이나 증명되지 않은 빈틈마다 가장 짧은 경로를 주고 싶을 때 이 스킬을 가리킵니다. 본문은 차트가 TLA+ 시스템이 상태 사이를 어떻게 움직이는지, 또는 Lean 4 정리가 어떻게 증명되는지를 보이고, 동작이나 증명이 맞는지 정해야 하는 운영자의 말로 쓴다고 합니다.
 
-안내서는 이 스킬을 형식 검증 다음에 둡니다. 차트는 TLA+ 모델에서 생성하므로 그림과 검사한 모델이 서로 어긋나지 않습니다. 차트를 읽는 사람이 정한 규칙은 TLA+ 모델 검사기 TLC가 불변식으로 검사합니다.
+안내서는 이 스킬을 형식 검증 다음에 둡니다. 차트는 TLA+ 모델에서 생성하므로 그림과 검사한 모델이 서로 어긋나지 않습니다. 차트를 읽는 사람이 정한 규칙은 TLA+ 모델 검사기 TLC가 불변식으로 검사합니다. 안내서는 같은 문단 끝에 Lean 4 증명을 다루는 문장 하나를 더합니다.
 
 ```text
 /statechart what the user sees when they edit a note offline
@@ -405,35 +405,37 @@
 
 ### 동작 방식
 
-**차트는 시스템이 상태 사이를 어떻게 움직이는지입니다.** 차트를 읽는 사람의 말로 그립니다. 본문은 그 사람을 reader라고 부릅니다. 읽는 사람이 동작이 맞는지 정합니다. 상태마다 읽는 사람이 보거나 신경 쓰는 것을 레이블로 붙입니다. 원문의 예는 "Paying"과 "Lease held, write pending"입니다. 변수 이름은 레이블에 넣지 않습니다.
+**차트는 TLA+ 시스템이 상태 사이를 어떻게 움직이는지, 또는 Lean 4 정리가 어떻게 증명되는지입니다.** 동작이나 증명이 맞는지 정해야 하는 운영자의 말로 그립니다.
 
-작업은 저장소 밖의 스크래치 폴더에서 합니다. TLA+ 명세와 설정을 쓴 뒤 명령을 돌립니다.
+`scripts/statechart.ts`는 TypeScript이므로 TypeScript를 실행하는 런타임이 필요합니다. POSIX 런처 `scripts/statechart`가 런타임을 고릅니다. 런처가 받는 것은 Node 22.18부터 22.x, Node 23.6 이상, Bun 1.1.5 이상, 또는 Deno 2.0 이상입니다. 네이티브 Windows에서는 `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`를 Node 22.18부터 22.x, 또는 Node 23.6 이상으로 실행합니다. CLI는 첫 위치 인자를 보고 자동으로 분기합니다.
+
+**TLA+ 모델을 돌립니다.** 작업은 저장소 밖의 스크래치 폴더에서 합니다. TLA+ 명세와 설정을 쓴 뒤 명령을 돌립니다.
 
 ```sh
 <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-`scripts/statechart.ts`는 TypeScript이므로 TypeScript를 실행하는 런타임이 필요합니다. POSIX 런처 `scripts/statechart`가 런타임을 고릅니다. 런처가 받는 것은 Node 22.18부터 22.x, Node 23.6 이상, Bun 1.1.5 이상, 또는 Deno 2.0 이상입니다. 네이티브 Windows에서는 `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`를 Node 22.18부터 22.x, 또는 Node 23.6 이상으로 실행합니다. 첫 실행은 mise로 TLC와 Java를 설치하고 네트워크가 필요합니다.
+첫 TLA+ 실행은 mise로 TLC와 Java를 설치하고 네트워크가 필요합니다. `--tactics`는 `.lean` 파일에만 쓰는 옵션이고, `.tla` 입력에서는 종료 코드 2로 끝납니다.
 
 **명세를 씁니다.**
 
-- 읽는 사람이 동의하는 규칙마다 INVARIANT 하나로 씁니다. 규칙은 화면, 결과, 저장된 값, 메시지에 대한 것일 수 있습니다. 모델에 그 규칙의 변수가 없으면 변수를 더합니다. 규칙을 성립시키려고 약하게 만들지 않습니다.
+- 운영자가 동의하는 규칙마다 INVARIANT 하나로 씁니다. 규칙은 화면, 결과, 저장된 값, 메시지에 대한 것일 수 있습니다. 모델에 그 규칙의 변수가 없으면 변수를 더합니다. 규칙을 성립시키려고 약하게 만들지 않습니다.
 - `Next`는 액션의 논리합으로 씁니다. 원문의 예는 `YouPressPlay \/ YouPressStop`입니다. 그렇게 쓰지 않으면 TLC가 모든 단계를 `Next`라고 부릅니다.
 - 나가는 단계가 없는 상태는 올바른 끝 상태여도 `NoDeadlock`을 깹니다. INVARIANT나 PROPERTY가 이미 그 이름을 쓰면 규칙은 `CHECK_DEADLOCK`입니다. 끝 상태에서만 참이고 아무것도 바꾸지 않는 액션을 `Next`에 더하고, `step()`에서 레이블을 줍니다. 원문의 예는 `Done == phase \in {"paid", "failed"} /\ UNCHANGED vars`입니다.
 
-**차트를 고릅니다.** 상태와 화살표의 말, 단계(phase)와 색, 제목, 읽는 사람에게 줄 보고서는 판단이 필요한 일입니다. 그 일을 뷰 모듈에 두고 `--view`로 넘깁니다.
+**TLA+ 차트를 고릅니다.** 상태와 화살표의 말, 단계(phase)와 색, 제목, 운영자에게 줄 보고서는 판단이 필요한 일입니다. 그 일을 뷰 모듈에 두고 `--view`로 넘깁니다.
 
-읽는 사람의 말을 보이려면 뷰가 `state(vars)`를 내보냅니다. `state()`가 돌려주는 값이 차트 꼴을 정합니다.
+운영자의 말을 보이려면 뷰가 `state(vars)`를 내보냅니다. `state()`가 돌려주는 값이 차트 꼴을 정합니다.
 
 - 문자열은 평평한 차트입니다. 원문의 예는 `export const state = (v) => (v.paid ? "Paid" : "Paying");`입니다.
 - 배열은 부모 상태입니다. 원문의 예는 `export const state = (v) => v.main.split(".");`입니다.
 - 객체는 키마다 병렬 영역입니다. 원문의 예는 `export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`입니다.
 
-`vars`에서 TLA+ 수열은 1부터 시작하는 키를 가진 객체이므로 `v.pc[1]`이 `pc[1]`입니다. 집합은 배열입니다.
+상태마다 운영자가 보거나 신경 쓰는 것을 레이블로 붙입니다. 원문의 예는 "Paying"과 "Lease held, write pending"입니다. 변수 이름은 레이블에 넣지 않습니다. `vars`에서 TLA+ 수열은 1부터 시작하는 키를 가진 객체이므로 `v.pc[1]`이 `pc[1]`입니다. 집합은 배열입니다.
 
-뷰는 `step(action, from, to)`도 내보낼 수 있습니다. TLC 액션 이름과 단계 전후 값을 받아 화살표 레이블을 돌려줍니다. 레이블은 사용자가 보는 일로 씁니다. 원문의 예는 "you press play"와 "the connect fails"입니다. 코드나 TLA+ 액션을 이름 붙이지 않습니다. 차트에서 같은 끝에 닿는 액션 둘은 같은 레이블을 써서 화살표 하나를 나눕니다.
+뷰는 `step(action, from, to)`도 내보낼 수 있습니다. TLC 액션 이름과 단계 전후 값을 받아 화살표 레이블을 돌려줍니다. 레이블은 운영자가 보는 일로 씁니다. 원문의 예는 "you press play"와 "the connect fails"입니다. 코드나 TLA+ 액션을 이름 붙이지 않습니다. 차트에서 같은 끝에 닿는 액션 둘은 같은 레이블을 써서 화살표 하나를 나눕니다.
 
-단계가 어떤 조건에서만 일어나면 레이블 끝에 그 조건을 읽는 사람의 말로 괄호에 둡니다. 원문의 예는 `you press play [while the file loads]`입니다. 영역 차트에서 명령은 다른 영역의 조건을 그 영역의 레이블 말로 화살표에 씁니다. 원문의 예는 `[when Offline]`입니다. 직접 쓴 괄호가 그것을 바꿉니다. 한 상태에서 나가는 화살표 둘이 같아 보일 수 있으므로, 영역 차트에서는 다른 영역의 조건을 괄호로 쓰지 않습니다. 레이블에 없는 값이 단계의 도착을 정하면 그 결과를 레이블에 넣습니다. 원문의 예는 "the roster read fails"입니다.
+단계가 어떤 조건에서만 일어나면 레이블 끝에 그 조건을 운영자의 말로 괄호에 둡니다. 원문의 예는 `you press play [while the file loads]`입니다. 영역 차트에서 명령은 다른 영역의 조건을 그 영역의 레이블 말로 화살표에 씁니다. 원문의 예는 `[when Offline]`입니다. 직접 쓴 괄호가 그것을 바꿉니다. 한 상태에서 나가는 화살표 둘이 같아 보일 수 있으므로, 영역 차트에서는 다른 영역의 조건을 괄호로 쓰지 않습니다. 레이블에 없는 값이 단계의 도착을 정하면 그 결과를 레이블에 넣습니다. 원문의 예는 "the roster read fails"입니다.
 
 뷰는 이들도 내보낼 수 있습니다.
 
@@ -443,16 +445,16 @@
 
 명령은 모델 상태마다 `state()`와 `group()`을 최대 한 번, 단계마다 `step()`을 최대 한 번 부릅니다. 차트와 보고서가 그 답을 쓰므로 각 함수는 인자만으로 정해져야 합니다.
 
-한 레이블에 머무는 단계는 그리지 않습니다. 읽는 사람이 그 단계를 봐야 하면 레이블을 나눕니다.
+한 레이블에 머무는 단계는 그리지 않습니다. 운영자가 그 단계를 봐야 하면 레이블을 나눕니다.
 
-화살표는 대략 20개 이하를 목표로 합니다. 더 붐비는 차트는 읽기 어렵습니다. 먼저 `state()`에서 더 굵은 레이블을 돌려줍니다. 같이 동작하는 값에는 레이블 하나를 주고, 읽는 사람이 필요 없는 세부, 예를 들어 돌아와도 아무것도 바꾸지 않는 진행 중 호출은 빼습니다. 버그 경로의 상태와 표시(mark)는 남깁니다. 합치면 `breaks` 상태가 `mayBreak`가 되어 규칙이 깨지는 자리가 가려집니다. 서로 다른 규칙을 깨는 상태 둘을 합치지 않습니다. 그래도 붐비면 읽는 사람이 필요 없는 단계, 예를 들어 모든 상태에 있는 리셋이나 다른 화살표가 이미 보이는 단계는 `step()`에서 `null`을 돌려 숨깁니다. 숨길 때는 아래를 지킵니다.
+화살표는 대략 20개 이하를 목표로 합니다. 더 붐비는 차트는 읽기 어렵습니다. 먼저 `state()`에서 더 굵은 레이블을 돌려줍니다. 같이 동작하는 값에는 레이블 하나를 주고, 운영자가 필요 없는 세부, 예를 들어 돌아와도 아무것도 바꾸지 않는 진행 중 호출은 빼습니다. 버그 경로의 상태와 표시(mark)는 남깁니다. 합치면 `breaks` 상태가 `mayBreak`가 되어 규칙이 깨지는 자리가 가려집니다. 서로 다른 규칙을 깨는 상태 둘을 합치지 않습니다. 그래도 붐비면 운영자가 필요 없는 단계, 예를 들어 모든 상태에 있는 리셋이나 다른 화살표가 이미 보이는 단계는 `step()`에서 `null`을 돌려 숨깁니다. 숨길 때는 아래를 지킵니다.
 
 - 시작 상태에서 화살표로 닿는 차트 상태는 남깁니다.
 - 모델에서 나가는 단계가 있는 차트 상태마다 나가는 화살표를 하나 이상 남깁니다.
 - 한 화살표의 단계는 모두 숨기거나 하나도 숨기지 않습니다. 일부만 숨기면 조건이 좁아집니다.
 - 넘길 때 차트가 숨긴 단계를 말합니다.
 
-**보고서를 읽습니다.**
+**TLA+ 보고서를 읽습니다.**
 
 - 규칙을 깨는 상태는 클래스 `breaks`입니다. 그 뒤의 모델 상태 일부만 규칙을 깨면 `mayBreak`입니다. Legend가 표시마다 규칙을 이름 붙입니다. 규칙 둘이 깨지면 표시 하나에 둘을 이름 붙이므로, 넘길 때 어느 상태가 어느 규칙을 깨는지 말합니다. 영역 차트에서 상태는, 그것을 포함하는 영역 상태 조합마다 규칙을 깰 수 있을 때 표시를 받습니다. 조합이 규칙을 깰 수 있는데 그 안의 상태가 표시가 없으면, 그 조합의 상태마다 표시를 받습니다.
 - TLC는 규칙을 깨는 상태를 지나므로 차트는 버그 뒤의 상태도 그립니다.
@@ -462,13 +464,59 @@
 - 명령은 쓰여 있는 설정으로 TLC를 워커 하나로 돌립니다. 규칙이 깨지면 그 규칙을 빼고 TLC를 다시 돌리며, 깨지는 규칙이 없을 때까지 반복합니다. 첫 깨짐 뒤의 실행은 서로 다른 상태 100,000개에서 멈추므로 큰 모델이 끝나지 않게 합니다. 실행이 그 한계에 닿거나 오류로 멈추면 보고서는 검사하지 않은 규칙을 "Rules not checked"에 나열하고, 차트는 그것들을 표시하지 않습니다. 검사하지 않은 규칙은 성립할 수도 깨질 수도 있습니다. 검사하려면 깨진 규칙을 설정에서 빼거나 모델을 작게 만듭니다. 한계는 TLC의 변수 순서를 바꾸는 모듈을 더하므로, PROPERTY의 반례가 한계 없는 실행과 달라질 수 있습니다.
 - `tlc.out`은 쓰여 있는 설정에서 TLC가 출력한 것입니다. 차트가 깨진 규칙의 버그 경로를 보이지 않으면 `tlc-RULE.out`은 그것을 찾은 실행의 출력입니다. TLC가 첫 경고를 반복하면 그냥 돌린 TLC는 두 번 찍지만, `tlc.out`은 한 번만 보입니다. 이 명령이 읽는 출력에서 TLC가 둘째를 빼기 때문입니다. Java를 `-XX:+UseParallelGC`로 돌릴 때만 그렇습니다. 그렇지 않으면 TLC의 첫 경고가 그 플래그를 넘기라는 조언이고, 그것은 한 번만 찍힙니다.
 
-**차트를 보입니다.** `chart.mmd`를 사용자에게 `mermaid` 코드 블록으로 보입니다. 차트의 예산은 쓰여 있는 설정에서 TLC가 센 상태 500개입니다. 그보다 크면 차트는 깨진 규칙으로 가는 경로만 그리고, 깨진 규칙이 없으면 `chart.mmd`를 쓰지 않습니다. 규칙은 그래도 검사하고, 보고서는 상태 수와 버그 경로를 줍니다. 그래프 전체를 보려면 모델을 작게 만듭니다.
+**Lean 4 증명을 돌립니다.** Lean `v4.34.1`에 고정한 `.lean` 파일, 또는 `lean-toolchain`이 없는 단독 `.lean` 파일에 돌립니다.
 
-차트는 Pele로 렌더합니다. 사용자가 이미지를 요청하거나 차트가 글로는 너무 크면 `references/render.md`를 따릅니다. 사용자가 시키지 않으면 다른 렌더러를 쓰지 않습니다. `render.md`는 npm 패키지 `pele@1.9.0`으로 저장소 밖에 한 번 설치하고, SVG를 `.mmd` 옆에 같은 이름으로 쓰라고 합니다. API는 https://pele.run/api 입니다. `render` 옵션은 `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }`입니다. Pele 기본값은 상태 500개 차트보다 작습니다. Pele가 `PeleError`를 던지면 사용자에게 Mermaid 텍스트와 오류를 보입니다. Pele는 Mermaid `theme`와 `themeVariables`를 무시하므로 `--pele-*` CSS 변수를 `.pele`에 둡니다. 명령은 묶음마다 `class sN teal`처럼 색 클래스를 주고, 나쁜 상태에는 `breaks` 또는 `mayBreak`, 버그로 가는 가장 짧은 경로의 상태에는 `bugPath`, PROPERTY 반례가 영원히 반복하는 상태에는 `repeats`를 붙입니다. `.mmd`는 `breaks`와 `mayBreak`의 `classDef`만 가지므로 다른 Mermaid 뷰어에서도 버그 표시가 보입니다. 묶음 색과 `bugPath`, `repeats`의 `classDef`는 없습니다. Pele는 `classDef` 색을 노드의 `style` 속성으로 쓰므로, 표시 규칙은 `!important`를 씁니다. `render.md`가 옛 스킬의 색을 제안 CSS로 줍니다.
+```sh
+<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+```
 
-**넘깁니다.** 정해야 하는 사람에게 차트와 Mermaid 텍스트를 줍니다. 버그마다 한 줄을 더합니다. 규칙, 그 규칙의 읽는 사람 문장, 보고서가 번호 붙인 경로입니다. 모델이 빼 둔 것을 말합니다. 파일을 다시 만드는 명령을 새 `--out` 폴더와 함께 줍니다.
+- `THEOREM`은 전체 선언 이름, 또는 `FILE.lean` 안에서 하나로 정해지는 점 구분 접미사를 받습니다. unsafe 선언과 정리가 아닌 정의는 종료 코드 2로 끝납니다.
+- `--out`에는 저장소 밖의 스크래치 폴더를 주어, 생성된 차트가 체크아웃에 남지 않게 합니다. `--out`이 없으면 출력은 `FILE.lean` 옆의 `<short-theorem>-proof`로 갑니다. 폴더는 새것이거나 비어 있어야 합니다.
+- `--view FILE`은 평이한 영어로 바꾸는 뷰 모듈을 `lemmas.mmd`와 `proof.mmd`에 적용합니다.
+- `--tactics`는 Lean 작성자를 위해 원래의 Lean 전술 줄을 `proof.mmd` 상자 안에 다시 넣습니다. 이 옵션이 없으면 상자는 주장, 새 지역 가정, 부른 보조정리, 증명 결과를 보이고, 전체 가정과 전술 스크립트는 `report.md`에 남습니다.
+- `--config`는 TLA+ 명세에만 쓰는 옵션이고, `.lean` 입력에서는 종료 코드 2로 끝납니다.
+- 도구 체인은 `LEAN_SYSROOT`, 패키지 루트에서 본 `PATH`의 `lean`과 `lake`, `v4.34.1`로 고정한 `mise` `http:lean` 설치의 순서로 찾습니다. 찾은 바이너리는 모두 `v4.34.1`을 보고해야 합니다. 다른 고정이나 다른 바이너리 버전은 종료 코드 2로 끝납니다.
+- 대화형 실행은 `lake setup-file`을 그 자리에서 부릅니다. 이 호출은 gitignore된 `.lake/` 폴더를 쓰고, 패키지에 `lake-manifest.json`이 없으면 그 파일을 만들 수 있습니다. 테스트는 패키지를 임시 폴더에 복사하므로 체크아웃이 깨끗하게 남습니다.
 
-모델이 코드를 설명하면 버그 경로마다 실제 코드에서 다시 재생합니다. 테스트나 라이브 재현으로, 액션 하나에 한 단계씩입니다. 버그가 일어나지 않으면, 그렇지 않다고 보일 때까지 모델이 틀렸다고 봅니다.
+**Lean 4 출력 파일을 읽습니다.** 명령 하나가 `FILE.lean`을 한 번 정교화하고 `--out`에 파일을 최대 네 개 씁니다.
+
+- `lemmas.mmd`: 정리가 기대는 보조정리의 의존 흐름도(`flowchart TD`)이고, 노드 60개까지 그립니다. 기본으로 각 보조정리는 짧은 이름 위에 docstring 요약을 먼저 보이고, 요약은 단어나 절 경계에서 자릅니다. 범례에는 `Arrows mean uses`가 붙습니다. 실선 화살표가 건너는 것은 컴파일러 보조 선언뿐입니다. 점선 `via def` 화살표는 사용자가 쓴 정의, opaque, inductive를 건넙니다. 굵은 화살표는 증명되지 않은 가장 짧은 경로를 따라갑니다.
+- `proof.mmd`: 증명 트리(`flowchart TD`)이고, 정리에 전술 단계가 있을 때만 쓰며 블록 40개까지 그립니다. 기본으로 상자는 타입과 바인더 머리말, 원래의 전술 스크립트를 뺍니다. 표준 Lean case 태그(`mp`, `mpr`, `inl`, `inr`, `zero`, `succ`, `nil`, `cons`, `true`, `false`)를 평이한 영어로 옮기고, 중첩 분기에서 되풀이되는 `mp.` 같은 부모 접두사를 지웁니다. 상자는 주장, 새 지역 가정, 부른 보조정리, 결과(`Proven`, `Unproven gap (sorry)`, `Failing step`, `Depends on unproven gap`)를 보입니다. 상자 안에 원래의 전술 줄을 보이려면 `--tactics`를 줍니다.
+- `report.md`: 감사 판정, 증명되지 않은 가장 짧은 경로, 전체 공리 목록, 블록마다 자르지 않은 가정과 목표와 전술 스크립트, 보조정리 진술, 대상 정리에 한정한 Lean 진단입니다.
+- `facts.json`: `scripts/lean/Extract.lean`이 기록하는 버전 붙은 JSON(`format: 1`)입니다.
+
+**Lean 뷰를 씁니다.** Lean 작성자가 아닌 운영자에게는 평이한 영어의 `lemmas.mmd` 차트를 앞세우고, `proof.mmd`는 필요할 때 더 들어가 보는 선택적인 차트로 둡니다. 평이한 영어 제목, 주장 요약, 묶음 이름, 분기 설명은 `--view FILE` 모듈에 둡니다. 뷰가 내보내는 것은 이렇습니다.
+
+- `title`: 문자열, 또는 `{ lemmas?: string, proof?: string }`입니다.
+- `lemma(info)`: 평이한 영어 문자열, `{ label, group?, hide? }`, `null`, 또는 `undefined`를 돌려줍니다. `null`은 깨끗한 저수준 보조정리를 숨깁니다.
+- `group(info)`: 날 모듈 이름을 대신하는 평이한 영어 하위 그래프 제목, `null`, 또는 `undefined`를 돌려줍니다.
+- `branch(info)`: 증명 트리 노드에 쓸 평이한 영어 문자열이나 `{ label, detail? }`을 돌려줍니다. `info`에는 안정된 `id`(`"root"`, `"root.0"`, ...), `goal`, `newHyps`, `tactics`, `lemmas`, `status`, `caseTag`, `rawCaseTag`, `depth`, `isRoot`, `isLeaf`, `times`가 있습니다. `times > 1`이 목표가 서로 다른 분기를 접으면 `info.goal`은 `""`이고 `info.newHyps`는 비어 있습니다.
+- `caseLabel(tag, info)`: 분기 화살표에 쓸 평이한 영어 레이블이나 `undefined`를 돌려줍니다.
+
+컴파일러가 강제하는 건전성 규칙은 이렇습니다.
+
+- 뷰는 대상 정리, `sorry`가 있는 노드, 실패하는 단계가 있는 노드, 사용자 정의 공리, 네이티브 계산 노드, 증명되지 않은 빈틈이나 공리에 기대는 보조정리를 숨길 수 없습니다. 숨기려 하면 종료 코드 2로 끝납니다.
+- 뷰는 신뢰 클래스를 바꾸거나 증명되지 않은 분기를 초록으로 만들 수 없습니다. 상태 클래스, 빨강이나 주황 모양, 굵은 화살표, 신뢰 배지는 언제나 Lean의 사실에서 옵니다.
+- 뷰가 깨끗한 받침 보조정리를 숨기면, 컴파일러는 그것을 건너는 전이 의존 화살표를 잇고, `checkAxioms`가 `Lean.collectAxioms`와 계속 일치하도록 공리를 모두 보존하고, 숨긴 수를 차트 범례와 `report.md` 둘 다에 적습니다. 넘길 때 뷰가 숨긴 받침 보조정리를 말합니다.
+
+**종료 코드를 읽습니다.**
+
+- `0`: 많아야 `propext`, `Classical.choice`, `Quot.sound`에 기대는 닫힌 증명입니다.
+- `1`: 감사 발견입니다. `sorry`, 대상 정리의 실패하는 단계, 열린 목표, `native_decide`나 `Lean.ofReduceBool` 같은 검사하지 않은 네이티브 코드, 사용자 정의 공리가 여기에 듭니다.
+- `2`: 잘못된 인자, 잘못된 `--view` 내보내기나 건전성 위반, 지원하지 않는 Lean 고정, `module` 머리말 파일, 없거나 모호한 정리, 단단한 불변식 실패(`checkAxioms` 또는 `checkTree`)입니다.
+- `130` 또는 `143`: `SIGINT`나 `SIGTERM`이 실행을 멈췄고, 워커 프로세스 그룹을 죽였고, 아무것도 쓰지 않았습니다.
+
+전술 추출은 패키지 코드를 정교화하므로, Lean 차트는 증명을 설명할 뿐 단독 빌드나 공리 검증 관문(gate)을 대신하지 않습니다.
+
+**차트를 보입니다.** TLA+는 `chart.mmd`를, Lean 4는 `lemmas.mmd`와 `proof.mmd`를 운영자에게 `mermaid` 코드 블록으로 보입니다. 수학자가 아닌 독자에게는 `lemmas.mmd`를 앞세웁니다. TLA+ 차트의 예산은 쓰여 있는 설정에서 TLC가 센 상태 500개입니다. 그보다 크면 차트는 깨진 규칙으로 가는 경로만 그리고, 깨진 규칙이 없으면 `chart.mmd`를 쓰지 않습니다. 규칙은 그래도 검사하고, 보고서는 상태 수와 버그 경로를 줍니다. 그래프 전체를 보려면 모델을 작게 만듭니다.
+
+차트는 Pele로 렌더합니다. 운영자가 이미지를 요청하거나 차트가 글로는 너무 크면 `references/render.md`를 따릅니다. 운영자가 시키지 않으면 다른 렌더러를 쓰지 않습니다. `render.md`는 npm 패키지 `pele@1.9.0`으로 저장소 밖에 한 번 설치하고, SVG를 `.mmd` 옆에 같은 이름으로 써서 운영자에게 주라고 합니다. API는 https://pele.run/api 입니다. `render` 옵션은 `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }`입니다. Pele 기본값은 상태 500개 차트보다 작습니다. Pele가 `PeleError`를 던지면 운영자에게 Mermaid 텍스트와 오류를 보입니다. Pele는 Mermaid `theme`와 `themeVariables`를 무시하므로 `--pele-*` CSS 변수를 `.pele`에 둡니다.
+
+TLA+ statechart(`stateDiagram-v2`)에서 명령은 묶음마다 `class sN teal`처럼 색 클래스를 주고, 나쁜 상태에는 `breaks` 또는 `mayBreak`, 버그로 가는 가장 짧은 경로의 상태에는 `bugPath`, PROPERTY 반례가 영원히 반복하는 상태에는 `repeats`를 붙입니다. `.mmd`에는 `breaks`와 `mayBreak`의 `classDef`만 있고, 묶음 색과 `bugPath`, `repeats`의 `classDef`는 없습니다. Lean 4 증명 차트(`flowchart TD`)에서 `lemmas.mmd`와 `proof.mmd`는 `target`, `goalRoot`, `subRoot`, `termRoot`, `closed`, `sorry`, `error`, `open`, `axiom`, `native`, `restsOn`, `doubtPath`, `folded`, `stub`, `note`의 `classDef`와 `class` 지정을 냅니다. 흐름도 노드는 모양에 따라 `rect`, `polygon`, `circle`로 렌더되므로 `render.md`의 CSS 규칙은 셋을 모두 겨냥합니다. Pele는 `classDef` 색을 노드의 인라인 `style` 속성으로 쓰고, `style` 속성은 보통의 CSS 규칙을 이깁니다. 그래서 표시 규칙은 어두운 테마가 밝은 `classDef` 색을 덮도록 `!important`를 씁니다. 표시 규칙은 묶음 색 뒤에 두어 표시가 묶음 색 위에 보이게 합니다. `render.md`는 각 SVG 맨 앞에 넣을 `<style>` 블록을 주고, 그러면 이미지가 보는 사람의 밝은 설정이나 어두운 설정을 따릅니다.
+
+**넘깁니다.** 정해야 하는 운영자에게 차트마다 그 Mermaid 텍스트와 함께 줍니다. TLA+는 버그마다 한 줄을 더합니다. 규칙, 그 규칙의 운영자 문장, 보고서가 번호 붙인 경로입니다. 모델이 빼 둔 것을 말합니다. Lean 4는 평이한 영어의 보조정리 차트를 앞세우고, `proof.mmd`는 선택적인 차트로 넣고, `report.md`에 있는 증명되지 않은 경로 하나하나와 종료 판정을 나열하고, `--view`가 숨긴 받침 보조정리를 말합니다. 파일을 다시 만드는 명령을 새 `--out` 폴더와 함께 줍니다.
+
+TLA+ 모델이 코드를 설명하면 버그 경로마다 실제 코드에서 다시 재생합니다. 테스트나 라이브 재현으로, 액션 하나에 한 단계씩입니다. 버그가 일어나지 않으면, 그렇지 않다고 보일 때까지 모델을 틀린 것으로 다룹니다.
 
 ### 사용 예
 
@@ -476,33 +524,48 @@
 /statechart what the user sees when they edit a note offline
 ```
 
-안내서가 설명하는 흐름은 이렇습니다. 에이전트가 TLA+ 모델에서 사용자가 보는 것의 Mermaid statechart를 그립니다. 차트를 읽는 사람의 규칙, 예를 들어 "you never see Synced while you're offline"은 불변식이 됩니다. 차트는 규칙을 깨는 상태를 표시하고, 보고서는 그 상태마다 읽는 사람의 말로 된 가장 짧은 경로를 줍니다. 넘기기 전에 에이전트가 버그 경로마다 실제 코드에서 재현하므로, 모델링 오류가 버그로 읽는 사람에게 가지 않습니다. 안내서와 README는 이 제품 흐름 예를 유지하고, 본문은 프로토콜과 서비스도 같은 차트로 둡니다.
+안내서가 설명하는 흐름은 이렇습니다. 에이전트가 TLA+ 모델에서 사용자가 보는 것의 Mermaid statechart를 그립니다. 차트를 읽는 사람의 규칙, 예를 들어 "you never see Synced while you're offline"은 불변식이 됩니다. 차트는 규칙을 깨는 상태를 표시하고, 보고서는 그 상태마다 읽는 사람의 말로 된 가장 짧은 경로를 줍니다. 넘기기 전에 에이전트가 버그 경로마다 실제 코드에서 재현하므로, 모델링 오류가 버그로 읽는 사람에게 가지 않습니다. 안내서는 이 흐름 뒤에 한 문장을 더합니다. 이 스킬은 Lean 4 증명도 보조정리 의존 흐름도와 증명 트리로 컴파일하고, 증명되지 않은 빈틈, 실패하는 단계, 네이티브 코드, 사용자 정의 공리를 표시합니다.
 
 > **예시 (이 책의 저자가 만든 것, 원본에 없음)**
 >
 > 상황: 노트 앱에 오프라인 편집이 있습니다. 오프라인인데도 동기화 배지가 "Synced"를 보인다는 제보가 있습니다. 코드에 TLA+ 명세는 없습니다.
 >
-> 1. 저장소 밖 스크래치 폴더에서 동기화 코드를 모델링하는 명세와 설정을 씁니다. 읽는 사람의 문장 "you never see Synced while you're offline"을 INVARIANT로 둡니다. 화면이 보여 주는 것의 변수가 없으면 변수를 더하고, 규칙은 약하게 만들지 않습니다. `Next`는 액션의 논리합으로 씁니다.
-> 2. 뷰 모듈을 씁니다. `state`는 "Editing offline", "Synced" 같은 화면을 문자열로 돌리고, `step`은 "you go offline", "you edit the note"처럼 사용자가 보는 일을 돌립니다. 변수나 TLA+ 액션 이름은 레이블에 넣지 않습니다.
-> 3. `<skill dir>/scripts/statechart Sync.tla --view sync-view.js --out sync-chart`를 돌립니다. `chart.mmd`를 `mermaid` 블록으로 보이고, 사용자가 이미지를 원하면 `render.md`대로 Pele로 SVG를 씁니다.
+> 1. 저장소 밖 스크래치 폴더에서 동기화 코드를 모델링하는 명세와 설정을 씁니다. 운영자의 문장 "you never see Synced while you're offline"을 INVARIANT로 둡니다. 화면이 보여 주는 것의 변수가 없으면 변수를 더하고, 규칙은 약하게 만들지 않습니다. `Next`는 액션의 논리합으로 씁니다.
+> 2. 뷰 모듈을 씁니다. `state`는 "Editing offline", "Synced" 같은 화면을 문자열로 돌리고, `step`은 "you go offline", "you edit the note"처럼 운영자가 보는 일을 돌립니다. 변수나 TLA+ 액션 이름은 레이블에 넣지 않습니다.
+> 3. `<skill dir>/scripts/statechart Sync.tla --view sync-view.js --out sync-chart`를 돌립니다. `chart.mmd`를 `mermaid` 블록으로 보이고, 운영자가 이미지를 원하면 `render.md`대로 Pele로 SVG를 씁니다.
 > 4. 버그 경로를 실제 코드에서 액션 하나에 한 단계씩 재현합니다. 재현되지 않으면 규칙이 아니라 모델을 고칩니다.
-> 5. 정해야 하는 사람에게 차트와 Mermaid 텍스트, 버그마다 한 줄(규칙, 읽는 사람 문장, 번호 붙은 경로), 모델이 빼 둔 것, 새 `--out`으로 다시 만드는 명령을 넘깁니다.
+> 5. 정해야 하는 운영자에게 차트와 Mermaid 텍스트, 버그마다 한 줄(규칙, 운영자 문장, 번호 붙은 경로), 모델이 빼 둔 것, 새 `--out`으로 다시 만드는 명령을 넘깁니다.
+
+> **예시 (이 책의 저자가 만든 것, 원본에 없음)**
+>
+> 상황: 운영자가 Lean 4 증명 하나가 왜 닫히지 않는지 보고 싶어 합니다. 운영자는 Lean 작성자가 아닙니다.
+>
+> 1. 파일이 Lean `v4.34.1`에 고정되어 있는지, 또는 `lean-toolchain`이 없는 단독 파일인지 확인합니다. 다른 고정이면 명령이 종료 코드 2로 끝납니다.
+> 2. `<skill dir>/scripts/statechart FILE.lean THEOREM --out /tmp/proof-chart`를 돌립니다. `--out`은 저장소 밖의 새 폴더입니다. 운영자가 Lean 작성자가 아니므로 `--tactics`는 주지 않습니다.
+> 3. `lemmas.mmd`를 먼저 `mermaid` 블록으로 보입니다. 굵은 화살표가 증명되지 않은 가장 짧은 경로입니다. `proof.mmd`는 더 들어가 보고 싶을 때의 선택적인 차트로 덧붙입니다.
+> 4. `report.md`의 종료 판정과 증명되지 않은 경로를 옮겨 적습니다. 종료 코드가 1이면 `sorry`, 실패하는 단계, 열린 목표, 검사하지 않은 네이티브 코드, 사용자 정의 공리 가운데 무엇인지 말합니다.
+> 5. 차트는 증명을 설명할 뿐 단독 빌드나 공리 검증 관문을 대신하지 않는다고 말하고, 새 `--out` 폴더로 파일을 다시 만드는 명령을 넘깁니다.
 
 ### 함정과 주의점
 
 - 레이블에 변수 이름이나 TLA+ 액션 이름을 넣지 않습니다. 레이블이 코드처럼 읽히면 `state`나 `step`을 고치고 다시 돌립니다.
 - 규칙이 말하는 것의 변수가 없으면 변수를 더하고, 규칙을 성립시키려고 약하게 만들지 않습니다.
 - `Next`를 액션의 논리합으로 쓰지 않으면 TLC가 모든 단계를 `Next`라고 부릅니다.
-- 나가는 단계가 없는 끝 상태는 `NoDeadlock` 또는 `CHECK_DEADLOCK`을 깹니다. 끝에서만 참이고 아무것도 바꾸지 않는 액션을 `Next`에 더습니다.
-- 한 레이블에 머무는 단계는 그리지 않습니다. 읽는 사람이 그 단계를 봐야 하면 레이블을 나눕니다.
+- 나가는 단계가 없는 끝 상태는 `NoDeadlock` 또는 `CHECK_DEADLOCK`을 깹니다. 끝에서만 참이고 아무것도 바꾸지 않는 액션을 `Next`에 더합니다.
+- 한 레이블에 머무는 단계는 그리지 않습니다. 운영자가 그 단계를 봐야 하면 레이블을 나눕니다.
 - `breaks` 상태를 합쳐 `mayBreak`로 만들지 않습니다. 서로 다른 규칙을 깨는 상태 둘을 합치지 않습니다.
 - 단계를 숨길 때는 시작에서 닿는 상태를 남기고, 나가는 단계가 있는 상태의 화살표를 하나 이상 남기며, 한 화살표는 모두 숨기거나 하나도 숨기지 않습니다. 넘길 때 숨긴 단계를 말합니다.
 - 상태 수에 한계가 없으면 실행이 끝나지 않을 수 있습니다. 상수를 작게 두거나 CONSTRAINT를 더합니다. 첫 깨짐 뒤의 실행은 상태 100,000개에서 멈춥니다. 검사하지 않은 규칙은 성립할 수도 깨질 수도 있습니다.
 - 상태 500개를 넘으면 깨진 규칙의 경로만 그리고, 깨진 규칙이 없으면 `chart.mmd`가 없습니다. 그래프 전체를 보려면 모델을 작게 만듭니다.
-- 차트는 Pele로 렌더합니다. 사용자가 시키지 않으면 다른 렌더러를 쓰지 않습니다.
+- 차트는 Pele로 렌더합니다. 운영자가 시키지 않으면 다른 렌더러를 쓰지 않습니다.
 - `--out` 폴더는 비어 있거나 새로 만들어야 합니다. 넘길 때 다시 만드는 명령에는 새 폴더를 줍니다.
-- 모델이 코드를 설명하면 버그 경로를 실제 코드에서 재현합니다. 재현되지 않으면 모델이 틀린 것으로 보고 규칙을 약하게 만들지 않습니다.
-- 저장소 안이 아니라 스크래치 폴더에서 작업합니다. 첫 실행은 mise로 TLC와 Java를 받습니다.
+- TLA+ 모델이 코드를 설명하면 버그 경로를 실제 코드에서 재현합니다. 재현되지 않으면 모델을 틀린 것으로 다루고 규칙을 약하게 만들지 않습니다.
+- 저장소 안이 아니라 스크래치 폴더에서 작업합니다. 첫 TLA+ 실행은 mise로 TLC와 Java를 받습니다.
+- Lean 고정이 `v4.34.1`이 아니거나, 찾은 `lean`과 `lake`가 다른 버전을 보고하면 종료 코드 2로 끝납니다. `lean-toolchain`이 없는 단독 `.lean` 파일은 돌 수 있습니다.
+- `--tactics`는 `.lean`에만, `--config`는 TLA+에만 씁니다. `.tla`에 `--tactics`를 주거나 `.lean`에 `--config`를 주면 종료 코드 2로 끝납니다.
+- Lean 뷰로 대상 정리, `sorry`, 실패하는 단계, 사용자 정의 공리, 네이티브 계산, 빈틈이나 공리에 기대는 보조정리를 숨기려 하면 종료 코드 2로 끝납니다. 숨긴 받침 보조정리는 넘길 때 말합니다.
+- Lean 차트는 증명을 설명할 뿐입니다. 단독 빌드나 공리 검증 관문을 대신하지 않습니다.
+- Lean 4에서 `--out`을 빼면 출력이 `FILE.lean` 옆에 생깁니다. 저장소 밖의 새 폴더나 빈 폴더를 줍니다.
 
 ### 관련 스킬
 

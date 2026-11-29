@@ -4,7 +4,7 @@
 
 ## 원본
 
-`cursor/plugins`의 `pstack/`, 커밋 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc` (0.15.48) 한 가지입니다. 다른 판이나 포팅 자료는 쓰지 않았습니다. 자세한 내용은 `SOURCE.md`. 아래 사실 확인 기록의 2026-09-28 절은 그때의 핀 `adf3218`(0.15.5)을, 0.15.9 절은 그때의 핀 `e43c7ee`를, 0.15.10 절은 그때의 핀 `4e5b1cf`를, 0.15.15 절은 그때의 핀 `df58112`를, 0.15.17 절은 그때의 핀 `978ca6e`를, 0.15.20 절은 그때의 핀 `1b6d44f`를, 0.15.21 절은 그때의 핀 `997ffc7`를, 0.15.23 절은 그때의 핀 `dbf4981`을, 0.15.24 절은 그때의 핀 `1e5c90a`를, 0.15.25 절은 그때의 핀 `e5136d8`를, 0.15.25-ko.1 절은 그때의 핀 `99743e9`를, 0.15.25-ko.2 절은 그때의 핀 `182f2ce`를, 0.15.26 절은 그때의 핀 `0b8e952`를, 0.15.28 절은 그때의 핀 `d457567`를, 0.15.29 절은 그때의 핀 `88d4751`을, 0.15.30 절은 그때의 핀 `eb4db2b`를, 0.15.30-ko.1 절은 그때의 핀 `4ec7ffa`를, 0.15.32 절은 그때의 핀 `e73df47`을, 0.15.34 절은 그때의 핀 `519d36a`를, 0.15.36 절은 그때의 핀 `c742dd6`를, 0.15.42 절은 그때의 핀 `bf0c7cd`를, 0.15.43 절은 그때의 핀 `2f87c85`를, 0.15.44 절은 그때의 핀 `e58dd04`를, 0.15.46 절은 그때의 핀 `0b46ec3`을, 0.15.48 절은 그때의 핀 `9e278fe`를 적은 기록입니다.
+`cursor/plugins`의 `pstack/`, 커밋 `4d5593ed7f5d978ab643800443aad3d8c131d289` (0.15.49) 한 가지입니다. 다른 판이나 포팅 자료는 쓰지 않았습니다. 자세한 내용은 `SOURCE.md`. 아래 사실 확인 기록의 2026-09-28 절은 그때의 핀 `adf3218`(0.15.5)을, 0.15.9 절은 그때의 핀 `e43c7ee`를, 0.15.10 절은 그때의 핀 `4e5b1cf`를, 0.15.15 절은 그때의 핀 `df58112`를, 0.15.17 절은 그때의 핀 `978ca6e`를, 0.15.20 절은 그때의 핀 `1b6d44f`를, 0.15.21 절은 그때의 핀 `997ffc7`를, 0.15.23 절은 그때의 핀 `dbf4981`을, 0.15.24 절은 그때의 핀 `1e5c90a`를, 0.15.25 절은 그때의 핀 `e5136d8`를, 0.15.25-ko.1 절은 그때의 핀 `99743e9`를, 0.15.25-ko.2 절은 그때의 핀 `182f2ce`를, 0.15.26 절은 그때의 핀 `0b8e952`를, 0.15.28 절은 그때의 핀 `d457567`를, 0.15.29 절은 그때의 핀 `88d4751`을, 0.15.30 절은 그때의 핀 `eb4db2b`를, 0.15.30-ko.1 절은 그때의 핀 `4ec7ffa`를, 0.15.32 절은 그때의 핀 `e73df47`을, 0.15.34 절은 그때의 핀 `519d36a`를, 0.15.36 절은 그때의 핀 `c742dd6`를, 0.15.42 절은 그때의 핀 `bf0c7cd`를, 0.15.43 절은 그때의 핀 `2f87c85`를, 0.15.44 절은 그때의 핀 `e58dd04`를, 0.15.46 절은 그때의 핀 `0b46ec3`을, 0.15.48 절은 그때의 핀 `9e278fe`를, 0.15.49-ko.1 절은 그때의 핀 `4d5593e`를 적은 기록입니다.
 
 ## 빌드와 검사
 
@@ -993,3 +993,37 @@ bun tools/pdf-inspect.mjs dist/pstack-guide-<버전>.pdf <출력 디렉터리> 2
 - `CHROME_PATH=/usr/bin/google-chrome bun tools/check-layout.mjs`: 390px에서 가로 넘침 없음.
 - `CHROME_PATH=/usr/bin/google-chrome bun tools/build.mjs`: `pstack-guide-0.15.48.epub`, `pstack-guide-0.15.48.pdf` (449쪽, 0.15.46은 443쪽).
 - `bun tools/pdf-inspect.mjs dist/pstack-guide-0.15.48.pdf /tmp/pdf-inspect-01548 2,10,300`: 449쪽, 개요 611항목, 한글 187164자, replacement 0, em dash 0.
+
+## 0.15.49-ko.1
+
+원문을 `9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc`(0.15.48)에서 `4d5593ed7f5d978ab643800443aad3d8c131d289`(0.15.49)로 올렸습니다. pstack 트리에 닿은 커밋은 하나입니다.
+
+- `4d5593e` feat(pstack): add Lean 4 proof compilation to /statechart (#1366) (0.15.49)
+
+책 버전은 `BOOK_REVISION = 1`이라 `0.15.49-ko.1`입니다. 산출물 이름은 `pstack-guide-0.15.49-ko.1.epub`, `pstack-guide-0.15.49-ko.1.pdf`입니다.
+
+확인한 사실입니다. `plugin.json`과 `.cursor-plugin/plugin.json` 버전은 둘 다 0.15.49입니다. `4d5593e`는 클론에서 `pstack/`에 닿은 마지막 커밋이고 0.15.49를 처음 쓴 커밋이기도 합니다. 스킬 수는 59개(일반 35, 원칙 24), 플레이북은 22개, 에이전트는 2개로 그대로입니다. 새 스킬은 없습니다. `disable-model-invocation`은 `setup-pstack`만 없고 나머지 58개에 있습니다.
+
+`9e278fe..4d5593e`에서 사용자에게 보이는 `pstack/` 파일은 7개입니다. 두 `plugin.json`, README의 `/statechart` 행, 안내서 6장의 `/statechart` 문단, `poteto-help`의 `/statechart` 행, `statechart/SKILL.md`, `statechart/references/render.md`입니다. 나머지 차이는 `skills/statechart/scripts/`의 Lean 4 컴파일러, 테스트, `statechart.ts`와 `worker.ts`입니다.
+
+원고에서 반영한 내용입니다.
+
+- 핀과 permalink, 산출물 이름을 `4d5593e` / `0.15.49-ko.1`로 올렸습니다. 집필 시점은 2026년 11월 29일입니다.
+- `/statechart`는 TLA+ 모델뿐 아니라 Lean 4 증명을 Mermaid로 그립니다. CLI는 첫 위치 인자로 TLA+와 Lean을 가릅니다. Lean 명령은 `FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]`이고, 핀은 `v4.34.1`입니다.
+- 산출은 `lemmas.mmd`, `proof.mmd`, `report.md`, `facts.json`입니다. 수학이 아닌 운영자에게는 lemma 차트가 앞이고 `proof.mmd`는 선택입니다. 차트는 증명을 설명하며 단독 빌드나 axiom 관문을 대체하지 않습니다.
+- README와 `/poteto-help`와 안내서 6장, 빠른 참조표, 설치 장의 표, 선택 흐름도, 레시피가 Lean 4를 가리킵니다.
+- `render.md`는 TLA+의 `breaks`/`mayBreak`/`bugPath`/`repeats`에 Lean 4 flowchart 클래스(`target`, `sorry`, `axiom`, `native` 등)를 더합니다. 제안 CSS는 통째로 옮기지 않습니다.
+
+### 해석한 부분
+
+- 책 버전은 `0.15.49-ko.1`입니다. 운영자가 책 버전을 pstack 버전 더하기 `-ko.N`이라고 지정했습니다.
+- `#1366`은 Lean 추출 파이프라인과 코퍼스 테스트를 많이 더합니다. `SKILL.md`가 이름 붙인 명령, 옵션, 산출 파일, 종료 코드, 뷰 보내기, 신뢰 경계만 적었습니다. `pipeline.ts`와 백엔드 파일 이름은 적지 않았습니다.
+- 안내서 6장은 TLA+ 오프라인 노트 예를 유지하고 Lean 4를 한 문장으로 덧붙입니다. 책은 그 예를 유지하고 Lean 경로는 `SKILL.md`에서 옮겼습니다.
+- 본문은 차트를 읽는 사람을 operator라고 부릅니다. 용어집은 operator를 운영자로 일대일 옮기므로 `운영자(operator)` 병기를 붙이지 않습니다.
+
+### 실행한 검사
+
+- `PSTACK_SRC=/tmp/cursor-plugins/pstack bun tools/check.mjs`: 스킬 59개와 플레이북 22개의 절 존재, 용어 병기 짝 28개, dark palette 25색 25대비, epubcheck 오류 0, 경고 0.
+- `CHROME_PATH=/usr/bin/google-chrome bun tools/check-layout.mjs`: 390px에서 가로 넘침 없음.
+- `CHROME_PATH=/usr/bin/google-chrome bun tools/build.mjs`: `pstack-guide-0.15.49-ko.1.epub`, `pstack-guide-0.15.49-ko.1.pdf` (454쪽, 0.15.48은 449쪽).
+- `bun tools/pdf-inspect.mjs dist/pstack-guide-0.15.49-ko.1.pdf /tmp/pdf-inspect-01549 2,10,300`: 454쪽, 개요 611항목, 한글 189672자, replacement 0, em dash 0.
