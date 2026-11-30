@@ -13,15 +13,15 @@ import { renderFlow } from "./flow.mjs";
 
 export const SOURCE = {
   repo: "https://github.com/cursor/plugins",
-  sha: "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
-  version: "0.15.48",
+  sha: "4d5593ed7f5d978ab643800443aad3d8c131d289",
+  version: "0.15.49",
   dir: "pstack",
 };
 // The book version starts from the pstack version it covers. A book-only fix, while
 // pstack stays at the same version, sets BOOK_REVISION to 1, 2, ... and the version
 // becomes ${SOURCE.version}-ko.${BOOK_REVISION}. BOOK_REVISION 0 means this release
 // is the pstack version itself.
-export const BOOK_REVISION = 0;
+export const BOOK_REVISION = 1;
 export const BOOK_VERSION = BOOK_REVISION > 0 ? `${SOURCE.version}-ko.${BOOK_REVISION}` : SOURCE.version;
 export const bookFile = (ext) => `pstack-guide-${BOOK_VERSION}.${ext}`;
 export const srcUrl = (path) => `${SOURCE.repo}/blob/${SOURCE.sha}/${SOURCE.dir}/${path}`;
@@ -31,7 +31,7 @@ export const BOOK = {
   subtitle: "Cursor 플러그인 스킬 59종 해설",
   language: "ko",
   identifier: "urn:uuid:5f6d1c1e-4a0b-4c7e-9a52-7d1b3c0e9a11",
-  date: "2026-11-24",
+  date: "2026-11-29",
 };
 
 // Worked examples written for this book (not from the source) open with this label.
