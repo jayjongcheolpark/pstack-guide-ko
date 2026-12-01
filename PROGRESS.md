@@ -4,7 +4,7 @@
 
 ## 원본
 
-`cursor/plugins`의 `pstack/`, 커밋 `4d5593ed7f5d978ab643800443aad3d8c131d289` (0.15.49) 한 가지입니다. 다른 판이나 포팅 자료는 쓰지 않았습니다. 자세한 내용은 `SOURCE.md`. 아래 사실 확인 기록의 2026-09-28 절은 그때의 핀 `adf3218`(0.15.5)을, 0.15.9 절은 그때의 핀 `e43c7ee`를, 0.15.10 절은 그때의 핀 `4e5b1cf`를, 0.15.15 절은 그때의 핀 `df58112`를, 0.15.17 절은 그때의 핀 `978ca6e`를, 0.15.20 절은 그때의 핀 `1b6d44f`를, 0.15.21 절은 그때의 핀 `997ffc7`를, 0.15.23 절은 그때의 핀 `dbf4981`을, 0.15.24 절은 그때의 핀 `1e5c90a`를, 0.15.25 절은 그때의 핀 `e5136d8`를, 0.15.25-ko.1 절은 그때의 핀 `99743e9`를, 0.15.25-ko.2 절은 그때의 핀 `182f2ce`를, 0.15.26 절은 그때의 핀 `0b8e952`를, 0.15.28 절은 그때의 핀 `d457567`를, 0.15.29 절은 그때의 핀 `88d4751`을, 0.15.30 절은 그때의 핀 `eb4db2b`를, 0.15.30-ko.1 절은 그때의 핀 `4ec7ffa`를, 0.15.32 절은 그때의 핀 `e73df47`을, 0.15.34 절은 그때의 핀 `519d36a`를, 0.15.36 절은 그때의 핀 `c742dd6`를, 0.15.42 절은 그때의 핀 `bf0c7cd`를, 0.15.43 절은 그때의 핀 `2f87c85`를, 0.15.44 절은 그때의 핀 `e58dd04`를, 0.15.46 절은 그때의 핀 `0b46ec3`을, 0.15.48 절은 그때의 핀 `9e278fe`를, 0.15.49-ko.1 절은 그때의 핀 `4d5593e`를 적은 기록입니다.
+`cursor/plugins`의 `pstack/`, 커밋 `eb55343ae3a4756eb49fee9367d1e870992414b4` (0.15.50) 한 가지입니다. 다른 판이나 포팅 자료는 쓰지 않았습니다. 자세한 내용은 `SOURCE.md`. 아래 사실 확인 기록의 2026-09-28 절은 그때의 핀 `adf3218`(0.15.5)을, 0.15.9 절은 그때의 핀 `e43c7ee`를, 0.15.10 절은 그때의 핀 `4e5b1cf`를, 0.15.15 절은 그때의 핀 `df58112`를, 0.15.17 절은 그때의 핀 `978ca6e`를, 0.15.20 절은 그때의 핀 `1b6d44f`를, 0.15.21 절은 그때의 핀 `997ffc7`를, 0.15.23 절은 그때의 핀 `dbf4981`을, 0.15.24 절은 그때의 핀 `1e5c90a`를, 0.15.25 절은 그때의 핀 `e5136d8`를, 0.15.25-ko.1 절은 그때의 핀 `99743e9`를, 0.15.25-ko.2 절은 그때의 핀 `182f2ce`를, 0.15.26 절은 그때의 핀 `0b8e952`를, 0.15.28 절은 그때의 핀 `d457567`를, 0.15.29 절은 그때의 핀 `88d4751`을, 0.15.30 절은 그때의 핀 `eb4db2b`를, 0.15.30-ko.1 절은 그때의 핀 `4ec7ffa`를, 0.15.32 절은 그때의 핀 `e73df47`을, 0.15.34 절은 그때의 핀 `519d36a`를, 0.15.36 절은 그때의 핀 `c742dd6`를, 0.15.42 절은 그때의 핀 `bf0c7cd`를, 0.15.43 절은 그때의 핀 `2f87c85`를, 0.15.44 절은 그때의 핀 `e58dd04`를, 0.15.46 절은 그때의 핀 `0b46ec3`을, 0.15.48 절은 그때의 핀 `9e278fe`를, 0.15.49-ko.1 절은 그때의 핀 `4d5593e`를, 0.15.50-ko.1 절은 그때의 핀 `eb55343`를 적은 기록입니다.
 
 ## 빌드와 검사
 
@@ -1027,3 +1027,37 @@ bun tools/pdf-inspect.mjs dist/pstack-guide-<버전>.pdf <출력 디렉터리> 2
 - `CHROME_PATH=/usr/bin/google-chrome bun tools/check-layout.mjs`: 390px에서 가로 넘침 없음.
 - `CHROME_PATH=/usr/bin/google-chrome bun tools/build.mjs`: `pstack-guide-0.15.49-ko.1.epub`, `pstack-guide-0.15.49-ko.1.pdf` (454쪽, 0.15.48은 449쪽).
 - `bun tools/pdf-inspect.mjs dist/pstack-guide-0.15.49-ko.1.pdf /tmp/pdf-inspect-01549 2,10,300`: 454쪽, 개요 611항목, 한글 189672자, replacement 0, em dash 0.
+
+## 0.15.50-ko.1
+
+원문을 `4d5593ed7f5d978ab643800443aad3d8c131d289`(0.15.49)에서 `eb55343ae3a4756eb49fee9367d1e870992414b4`(0.15.50)로 올렸습니다. pstack 트리에 닿은 커밋은 하나입니다.
+
+- `eb55343` docs(pstack): tighten statechart skill prose (#1389) (0.15.50)
+
+책 버전은 `BOOK_REVISION = 1`이라 `0.15.50-ko.1`입니다. 산출물 이름은 `pstack-guide-0.15.50-ko.1.epub`, `pstack-guide-0.15.50-ko.1.pdf`입니다.
+
+확인한 사실입니다. `plugin.json`과 `.cursor-plugin/plugin.json` 버전은 둘 다 0.15.50입니다. `eb55343`는 클론에서 `pstack/`에 닿은 마지막 커밋이고 0.15.50을 처음 쓴 커밋이기도 합니다. 스킬 수는 59개(일반 35, 원칙 24), 플레이북은 22개, 에이전트는 2개로 그대로입니다. 새 스킬은 없습니다. `disable-model-invocation`은 `setup-pstack`만 없고 나머지 58개에 있습니다.
+
+`4d5593e..eb55343`에서 사용자에게 보이는 `pstack/` 파일은 4개입니다. 두 `plugin.json`, `statechart/SKILL.md`, `statechart/references/render.md`입니다. README, `/poteto-help`, 안내서, 플레이북, 스크립트는 바뀌지 않았습니다.
+
+원고에서 반영한 내용입니다.
+
+- 핀과 permalink, 산출물 이름을 `eb55343` / `0.15.50-ko.1`로 올렸습니다. 집필 시점은 2026년 12월 1일입니다.
+- `/statechart` 본문은 같은 규칙을 더 짧은 문장으로 다시 적습니다. CLI는 `scripts/statechart`가 `scripts/statechart.ts`를 돌리고, 첫 위치 인자가 모드를 가릅니다. 두 모드 모두 `--out DIR`은 새 폴더이거나 비어 있어야 합니다.
+- TLA+ 뷰의 `colors`는 `blue`, `orange`, `purple`, `yellow`, `teal`, `tan`, `pink`입니다. 넘길 때 `--view`가 숨긴 단계를 말합니다.
+- Lean 4의 `--tactics`는 `proof.mmd` 상자에 전술 줄을 보입니다. `--tactics`가 없으면 상자의 결과에 `Open goal`이 포함됩니다. Lake 패키지는 임시 폴더에 복사한 뒤 돌립니다.
+- `render.md`는 `<style>` 블록을 루트 `<svg>` 안 맨 앞에 두어 SVG가 올바른 XML이 되게 합니다.
+- README와 `/poteto-help`와 안내서는 이 커밋에서 바뀌지 않았습니다. 슬래시 명령 표와 설치 장의 표는 그대로 두고, 빠른 참조표의 스킬 행만 새 `description`에 맞췄습니다.
+
+### 해석한 부분
+
+- 책 버전은 `0.15.50-ko.1`입니다. 운영자가 책 버전을 pstack 버전 더하기 `-ko.N`이라고 지정했습니다.
+- `#1389`는 규칙을 바꾸기보다 문장을 줄입니다. 책이 새로 적은 것은 본문이 이름 붙인 사실뿐입니다. `--out`이 두 모드 모두 비어 있어야 한다는 문장, `Open goal`, Lake 패키지를 먼저 복사하라는 문장, TLA+ 넘기기에서 숨긴 단계, `colors` 일곱 값입니다.
+- 안내서 6장과 README의 `/statechart` 한 줄은 그대로입니다. 책은 그 출처의 표를 유지하고, 절의 동작은 `SKILL.md`를 따릅니다.
+
+### 실행한 검사
+
+- `PSTACK_SRC=/tmp/cursor-plugins/pstack bun tools/check.mjs`: 스킬 59개와 플레이북 22개의 절 존재, 용어 병기 짝 28개, dark palette 25색 25대비, epubcheck 오류 0, 경고 0.
+- `CHROME_PATH=/usr/bin/google-chrome bun tools/check-layout.mjs`: 390px에서 가로 넘침 없음.
+- `CHROME_PATH=/usr/bin/google-chrome bun tools/build.mjs`: `pstack-guide-0.15.50-ko.1.epub`, `pstack-guide-0.15.50-ko.1.pdf` (453쪽, 0.15.49-ko.1은 454쪽).
+- `bun tools/pdf-inspect.mjs dist/pstack-guide-0.15.50-ko.1.pdf /tmp/pdf-inspect-01550 2,10,300`: 453쪽, 개요 611항목, 한글 189132자, replacement 0, em dash 0.

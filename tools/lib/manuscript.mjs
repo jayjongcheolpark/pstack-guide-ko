@@ -13,8 +13,8 @@ import { renderFlow } from "./flow.mjs";
 
 export const SOURCE = {
   repo: "https://github.com/cursor/plugins",
-  sha: "4d5593ed7f5d978ab643800443aad3d8c131d289",
-  version: "0.15.49",
+  sha: "eb55343ae3a4756eb49fee9367d1e870992414b4",
+  version: "0.15.50",
   dir: "pstack",
 };
 // The book version starts from the pstack version it covers. A book-only fix, while
@@ -31,7 +31,7 @@ export const BOOK = {
   subtitle: "Cursor 플러그인 스킬 59종 해설",
   language: "ko",
   identifier: "urn:uuid:5f6d1c1e-4a0b-4c7e-9a52-7d1b3c0e9a11",
-  date: "2026-11-29",
+  date: "2026-12-01",
 };
 
 // Worked examples written for this book (not from the source) open with this label.
