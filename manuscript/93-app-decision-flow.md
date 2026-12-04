@@ -116,6 +116,7 @@
 | 내 작업 방식에서 나만의 모드 스킬을 만들고 싶다 | [`automate-me`](personal.md#skill-automate-me) |
 | 긴 작업의 교훈을 스킬 수정으로 남기고 싶다 | [`reflect`](personal.md#skill-reflect) |
 | 에이전트가 같은 실수를 되풀이한다 | [`correct`](personal.md#skill-correct) |
+| 에이전트가 읽는 산문이 부풀었다. 문서를 쳐 내고 싶다 | [`no-prose`](personal.md#skill-no-prose) |
 | 슬랙 이슈 제보를 자동으로 분류하고 재현하고 싶다 | [benny 자동화 팩](benny.md#automation-benny) |
 | 웹훅으로 봇을 깨우는 버튼 UI가 필요하다 | [`make-bot-ui`](benny.md#skill-make-bot-ui) |
 
