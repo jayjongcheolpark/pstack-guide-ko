@@ -806,7 +806,7 @@ TypeScript 문법은 `typescript-best-practices`를 봅니다.
 
 **함정.** 리프의 귀결이 가장 분명합니다. 구조로 고쳤으면 지시 문장을 남기지 않습니다. **해설 (이 책의 해석, 원본에 없음).** 인정만 하고 인코딩하지 않거나, 한 사례만 고치고 같은 지시를 다시 쓰면 색인이 말한 인코딩을 건너뛴 것입니다.
 
-**함께 보는 원칙.** `show-me-your-work`는 커밋된 스크립트가 만든 증거를 선호하라며 이 원칙을 인용하고, `figure-it-out`은 반복되는 교정을 관문, 린트 규칙, 검사, 스크립트로 인코딩하라며 인용합니다. Authoring a skill과 Worktree cleanup 플레이북도 이 원칙을 부릅니다. 안내서는 [`/correct`](personal.md#skill-correct)가 이 원칙을 저장소 전체에 적용한다고 합니다. **해설 (이 책의 해석, 원본에 없음).** [`reflect`](personal.md#skill-reflect)가 린트, 스크립트, 검사가 강제할 수 있는 것을 산문 대신 Backlog로 보내는 것도 같은 방향으로 읽히지만, `reflect`는 이 원칙을 이름으로 부르지 않습니다.
+**함께 보는 원칙.** `show-me-your-work`는 커밋된 스크립트가 만든 증거를 선호하라며 이 원칙을 인용하고, `figure-it-out`은 반복되는 교정을 관문, 린트 규칙, 검사, 스크립트로 인코딩하라며 인용합니다. Authoring a skill과 Worktree cleanup 플레이북도 이 원칙을 부릅니다. 안내서는 [`/correct`](personal.md#skill-correct)가 이 원칙을 저장소 전체에 적용한다고 합니다. [`/no-prose`](personal.md#skill-no-prose)는 산문을 쳐 내기 전에 이 원칙을 이름으로 적용하라고 합니다. **해설 (이 책의 해석, 원본에 없음).** [`reflect`](personal.md#skill-reflect)가 린트, 스크립트, 검사가 강제할 수 있는 것을 산문 대신 Backlog로 보내는 것도 같은 방향으로 읽히지만, `reflect`는 이 원칙을 이름으로 부르지 않습니다.
 
 
 ## 원칙이 서로 당길 때 {#principles-interactions}

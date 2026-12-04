@@ -4,14 +4,14 @@
 
 ## 원본
 
-`cursor/plugins`의 `pstack/`, 커밋 `eb55343ae3a4756eb49fee9367d1e870992414b4` (0.15.50) 한 가지입니다. 다른 판이나 포팅 자료는 쓰지 않았습니다. 자세한 내용은 `SOURCE.md`. 아래 사실 확인 기록의 2026-09-28 절은 그때의 핀 `adf3218`(0.15.5)을, 0.15.9 절은 그때의 핀 `e43c7ee`를, 0.15.10 절은 그때의 핀 `4e5b1cf`를, 0.15.15 절은 그때의 핀 `df58112`를, 0.15.17 절은 그때의 핀 `978ca6e`를, 0.15.20 절은 그때의 핀 `1b6d44f`를, 0.15.21 절은 그때의 핀 `997ffc7`를, 0.15.23 절은 그때의 핀 `dbf4981`을, 0.15.24 절은 그때의 핀 `1e5c90a`를, 0.15.25 절은 그때의 핀 `e5136d8`를, 0.15.25-ko.1 절은 그때의 핀 `99743e9`를, 0.15.25-ko.2 절은 그때의 핀 `182f2ce`를, 0.15.26 절은 그때의 핀 `0b8e952`를, 0.15.28 절은 그때의 핀 `d457567`를, 0.15.29 절은 그때의 핀 `88d4751`을, 0.15.30 절은 그때의 핀 `eb4db2b`를, 0.15.30-ko.1 절은 그때의 핀 `4ec7ffa`를, 0.15.32 절은 그때의 핀 `e73df47`을, 0.15.34 절은 그때의 핀 `519d36a`를, 0.15.36 절은 그때의 핀 `c742dd6`를, 0.15.42 절은 그때의 핀 `bf0c7cd`를, 0.15.43 절은 그때의 핀 `2f87c85`를, 0.15.44 절은 그때의 핀 `e58dd04`를, 0.15.46 절은 그때의 핀 `0b46ec3`을, 0.15.48 절은 그때의 핀 `9e278fe`를, 0.15.49-ko.1 절은 그때의 핀 `4d5593e`를, 0.15.50-ko.1 절은 그때의 핀 `eb55343`를 적은 기록입니다.
+`cursor/plugins`의 `pstack/`, 커밋 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` (0.15.51) 한 가지입니다. 다른 판이나 포팅 자료는 쓰지 않았습니다. 자세한 내용은 `SOURCE.md`. 아래 사실 확인 기록의 2026-09-28 절은 그때의 핀 `adf3218`(0.15.5)을, 0.15.9 절은 그때의 핀 `e43c7ee`를, 0.15.10 절은 그때의 핀 `4e5b1cf`를, 0.15.15 절은 그때의 핀 `df58112`를, 0.15.17 절은 그때의 핀 `978ca6e`를, 0.15.20 절은 그때의 핀 `1b6d44f`를, 0.15.21 절은 그때의 핀 `997ffc7`를, 0.15.23 절은 그때의 핀 `dbf4981`을, 0.15.24 절은 그때의 핀 `1e5c90a`를, 0.15.25 절은 그때의 핀 `e5136d8`를, 0.15.25-ko.1 절은 그때의 핀 `99743e9`를, 0.15.25-ko.2 절은 그때의 핀 `182f2ce`를, 0.15.26 절은 그때의 핀 `0b8e952`를, 0.15.28 절은 그때의 핀 `d457567`를, 0.15.29 절은 그때의 핀 `88d4751`을, 0.15.30 절은 그때의 핀 `eb4db2b`를, 0.15.30-ko.1 절은 그때의 핀 `4ec7ffa`를, 0.15.32 절은 그때의 핀 `e73df47`을, 0.15.34 절은 그때의 핀 `519d36a`를, 0.15.36 절은 그때의 핀 `c742dd6`를, 0.15.42 절은 그때의 핀 `bf0c7cd`를, 0.15.43 절은 그때의 핀 `2f87c85`를, 0.15.44 절은 그때의 핀 `e58dd04`를, 0.15.46 절은 그때의 핀 `0b46ec3`을, 0.15.48 절은 그때의 핀 `9e278fe`를, 0.15.49-ko.1 절은 그때의 핀 `4d5593e`를, 0.15.50-ko.1 절은 그때의 핀 `eb55343`를, 0.15.51-ko.1 절은 그때의 핀 `aa9d1df`를 적은 기록입니다.
 
 ## 빌드와 검사
 
 ```shell
 bun install
 bun tools/build.mjs        # dist/pstack-guide-<버전>.epub, dist/pstack-guide-<버전>.pdf
-PSTACK_SRC=<클론 경로>/pstack bun tools/check.mjs   # 원고 규칙, 링크, 스킬 59개와 플레이북 22개의 절 존재, epubcheck
+PSTACK_SRC=<클론 경로>/pstack bun tools/check.mjs   # 원고 규칙, 링크, 스킬 60개와 플레이북 22개의 절 존재, epubcheck
 bun tools/check-layout.mjs                          # EPUB을 390px 폭에서 열어 가로 넘침 검사
 bun tools/pdf-inspect.mjs dist/pstack-guide-<버전>.pdf <출력 디렉터리> 2,10,300   # PDF 페이지 수, 개요, 글꼴, 한글 텍스트, 선택한 페이지를 PNG로
 ```
@@ -48,7 +48,7 @@ bun tools/pdf-inspect.mjs dist/pstack-guide-<버전>.pdf <출력 디렉터리> 2
 | 61-ch-writing | `unslop`, `technical-writing` | | checked |
 | 62-ch-code-hygiene | `no-comments`, `typescript-best-practices` | | checked |
 | 70-part-yours | 7부 나만의 방식과 유틸리티 | | checked |
-| 71-ch-personal | `automate-me`, `reflect`, `correct`, `show-me-your-work` | | checked |
+| 71-ch-personal | `automate-me`, `reflect`, `correct`, `no-prose`, `show-me-your-work` | | checked |
 | 72-ch-utility | `bro` | | checked |
 | 80-part-automation | 8부 자동화 | | checked |
 | 81-ch-benny | `make-bot-ui`, `automations/benny` | | checked |
@@ -74,14 +74,14 @@ bun tools/pdf-inspect.mjs dist/pstack-guide-<버전>.pdf <출력 디렉터리> 2
 
 ## 해석한 부분 (원문이 모호했던 곳)
 
-- **원문 개수.** principle 스킬은 24개입니다(스킬 총 59개 = 일반 35개 + principle 24개). README도 24개라고 합니다. 책은 고정한 커밋의 디렉터리를 세어 얻은 수를 따릅니다. 0.15.5 핀에서는 23개와 47개, 0.15.9 핀에서는 26개와 50개, 0.15.15 핀에서는 27개와 51개, 0.15.17부터 0.15.21까지는 28개와 52개, 0.15.23은 29개와 53개, 0.15.24부터 0.15.25까지는 30개와 54개, 0.15.26은 31개와 55개, 0.15.28부터 0.15.29까지는 32개와 56개, 0.15.30부터 0.15.30-ko.1까지는 33개와 57개, 0.15.32부터 0.15.46까지는 34개와 58개였고, 그 기록은 아래 사실 확인에 남아 있습니다.
+- **원문 개수.** principle 스킬은 24개입니다(스킬 총 60개 = 일반 36개 + principle 24개). README도 24개라고 합니다. 책은 고정한 커밋의 디렉터리를 세어 얻은 수를 따릅니다. 0.15.5 핀에서는 23개와 47개, 0.15.9 핀에서는 26개와 50개, 0.15.15 핀에서는 27개와 51개, 0.15.17부터 0.15.21까지는 28개와 52개, 0.15.23은 29개와 53개, 0.15.24부터 0.15.25까지는 30개와 54개, 0.15.26은 31개와 55개, 0.15.28부터 0.15.29까지는 32개와 56개, 0.15.30부터 0.15.30-ko.1까지는 33개와 57개, 0.15.32부터 0.15.46까지는 34개와 58개, 0.15.48부터 0.15.50까지는 35개와 59개였고, 그 기록은 아래 사실 확인에 남아 있습니다.
 - **Comment Sicko의 읽기 전용 여부.** README와 안내서는 "read-only comment reviewer"라고 하지만 `agents/comment-sicko.md`는 스스로 주석을 지우고 삭제 수를 보고한다고 씁니다("I touch comments", "touched files, deletion count"). 애플리케이션 코드는 쓰지 않는다는 점은 일치합니다. 책은 정의 파일의 표현을 따르고 README의 표현을 함께 밝혔습니다.
 - **`/setup-pstack` 재실행의 보존 범위.** README와 안내서는 "기본값과 다른 역할을 유지"라고 하고, `setup-pstack/SKILL.md` 3(b)는 계열, 목록, 별칭으로 바꾼 역할을 유지하고 강도 토큰은 새 예산에 맞춰 다시 계산한다고 합니다. 책은 정밀한 쪽(스킬 본문)을 따릅니다.
 - **`poteto-mode`의 프런트매터 해석.** 0.15.22에서 `mode`와 `reminder` 키를 뺐습니다. 커밋 메시지(#597)는 Cursor가 두 키를 무시해 reminder 문구가 모델에 닿지 않았다고 합니다. `disable-model-invocation: true`는 남습니다. 0.15.10 README와 안내서는 더 이상 "sticky mode"라고 하지 않고, Enter는 한 메시지에만 붙고 Option+Enter/Alt+Enter(또는 Use as Mode)가 Custom Mode를 만든다고 적습니다. 책은 그 설명을 따릅니다. `disable-model-invocation`은 "모델이 자동으로 부르지 않는다"는 통상 뜻으로 적었습니다.
 - **`benny`가 슬래시 스킬이 아니라는 점.** README가 "dormant", "not registered as slash skills"라고 밝힙니다. 책은 별도 부(자동화)에서 지시문의 내용을 원문 순서대로 옮겼습니다.
 - **`cursor-team-kit`.** 별개 플러그인이라 장으로 다루지 않았습니다. `poteto-mode`와 플레이북이 부르는 자리(`deslop`, `control-cli`, `control-ui`, `create-skill` 내장 기능 등)에서 출처만 밝혔습니다.
 - **Claude Code.** 원본 README와 `docs/harness/claude-code.md`가 공식 설치와 이름 대응을 밝히므로 설치 장에서 그 범위만 다룹니다. `/pstack:setup-pstack`은 `~/.claude/rules/pstack-models.md`를 씁니다. Cursor에만 있는 기능이 필요한 단계는 `Skipped in Claude Code: <step>. <reason>.` 한 줄과 함께 건너뜁니다. 생성 복사는 README와 안내서를 포함하고, GitHub main의 pstack 링크는 로컬 복사본으로 읽습니다. 비공식 포팅(`michael-denyer/pstack-claude`)은 원본에 없는 외부 정보라서 저작권 표기 부록에서 존재만 언급하고 원본에서 확인하지 않았다고 밝혔습니다. 저장소 루트의 생성 트리 `harness/pstack/`은 `pstack/` 밖이라 원문으로 쓰지 않았습니다.
-- **`disable-model-invocation`.** `setup-pstack`만 이 프런트매터가 없고 나머지 58개 스킬에는 모두 있습니다. 0.15.11부터 `poteto-help`에도 붙었고, 사용자의 말만으로 로드되는 스킬은 `/setup-pstack`뿐입니다. 스킬 절에서는 있는 경우에 한해 언급했습니다.
+- **`disable-model-invocation`.** `setup-pstack`만 이 프런트매터가 없고 나머지 59개 스킬에는 모두 있습니다. 0.15.11부터 `poteto-help`에도 붙었고, 사용자의 말만으로 로드되는 스킬은 `/setup-pstack`뿐입니다. 스킬 절에서는 있는 경우에 한해 언급했습니다.
 
 ## 열린 질문
 
@@ -1061,3 +1061,44 @@ bun tools/pdf-inspect.mjs dist/pstack-guide-<버전>.pdf <출력 디렉터리> 2
 - `CHROME_PATH=/usr/bin/google-chrome bun tools/check-layout.mjs`: 390px에서 가로 넘침 없음.
 - `CHROME_PATH=/usr/bin/google-chrome bun tools/build.mjs`: `pstack-guide-0.15.50-ko.1.epub`, `pstack-guide-0.15.50-ko.1.pdf` (453쪽, 0.15.49-ko.1은 454쪽).
 - `bun tools/pdf-inspect.mjs dist/pstack-guide-0.15.50-ko.1.pdf /tmp/pdf-inspect-01550 2,10,300`: 453쪽, 개요 611항목, 한글 189132자, replacement 0, em dash 0.
+
+## 0.15.51-ko.1
+
+원문을 `eb55343ae3a4756eb49fee9367d1e870992414b4`(0.15.50)에서 `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`(0.15.51)로 올렸습니다. pstack 트리에 닿은 커밋은 하나입니다.
+
+- `aa9d1df` feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422) (0.15.51)
+
+책 버전은 `BOOK_REVISION = 1`이라 `0.15.51-ko.1`입니다. 산출물 이름은 `pstack-guide-0.15.51-ko.1.epub`, `pstack-guide-0.15.51-ko.1.pdf`입니다.
+
+확인한 사실입니다. `plugin.json`과 `.cursor-plugin/plugin.json` 버전은 둘 다 0.15.51입니다. `aa9d1df`는 클론에서 `pstack/`에 닿은 마지막 커밋이고 0.15.51을 처음 쓴 커밋이기도 합니다. 스킬 수는 60개(일반 36, 원칙 24), 플레이북은 22개, 에이전트는 2개입니다. 새 스킬은 `no-prose` 하나이고 `disable-model-invocation: true`가 있습니다. 이 프런트매터가 없는 스킬은 여전히 `setup-pstack` 하나입니다.
+
+`eb55343..aa9d1df`에서 사용자에게 보이는 `pstack/` 파일은 8개입니다. 두 `plugin.json`, `README.md`, `docs/guide/09-make-it-yours.md`, 새 `skills/no-prose/SKILL.md`, `skills/poteto-help/SKILL.md`, `skills/poteto-help/references/recipes.md`, `skills/poteto-mode/playbooks/eval.md`입니다. 저장소 루트의 `harness/pstack/` 생성 복사도 같은 변경을 받지만, `pstack/` 밖이라 원문으로 쓰지 않았습니다.
+
+원고에서 반영한 내용입니다.
+
+- 핀과 permalink, 산출물 이름을 `aa9d1df` / `0.15.51-ko.1`로 올렸습니다. 집필 시점은 2026년 12월 4일입니다. 부제와 EPUB 설명은 스킬 60종입니다.
+- 나만의 방식 장에 `no-prose` 절을 `correct` 다음, `show-me-your-work` 앞에 두었습니다. 글쓰기 장에는 두지 않았습니다. 안내서 9장, README, `/poteto-help`가 `/correct` 옆에 둡니다.
+- Eval 플레이북 절을 `playbooks/eval.md`에 맞췄습니다. 기계적 수정은 전체 eval을 건너뜁니다. 틀은 실행 전에 고정하고, 변형은 같은 `(task, model)` 칸의 대조 팔과 짝짓습니다. 과잉 발동이나 부풀림이 걱정되면 음성 대조를 더하고, 여러 부분 편집은 ablation으로 죽은 절을 걸러 냅니다. 결정적 검사가 먼저이고, 루브릭은 주관적 차원만입니다. 기준선을 한 번 시범한 뒤 키웁니다. 분산이 판정을 뒤집을 수 있으면 k는 2 이상이고, 잡음 안의 차이는 결론 없음입니다. 결정적 검사가 판정을 내면 심사자를 건너뜁니다. 대본으로 처치의 열람과 대조 팔의 비오염을 확인하고, 탈락이 있으면 intention-to-treat 합계를 먼저 보고합니다. 산문이나 판단이면 눈가림 쌍을 넣고, 추천은 승격, 다듬기, 거절입니다.
+- `references/recipes.md`에 `/reframe <what you're building, in your own words>`가 생겼으므로 레시피 장에 `레시피는` 문장을 더했습니다. 코드 블록은 안내서 2장의 예입니다. `/no-prose <dir or repo>`는 `/correct` 레시피 다음에 두었습니다.
+- 스킬 지도는 5 + 1 + 6 + 28 + 9 + 4 + 6 + 1 = 60개입니다. 나만의 방식 행이 6개입니다.
+- 설치 장의 스킬 표에 `/no-prose`를 `/correct` 다음에 두었고, 가까운 짝에 `/correct`와 `/no-prose`를 더했습니다.
+- 빠른 참조표의 제목은 일반 스킬 36개입니다. 두 표에 `no-prose`를 `/correct` 다음에 두었습니다. 슬래시 명령 행은 README의 한 줄을 옮겼습니다.
+- 선택 흐름도는 나만의 방식 아래에 `no-prose`를 두었습니다. 글과 코드 다듬기 아래에는 두지 않았습니다.
+- `encode-lessons-in-structure`의 함께 보는 원칙에, 이 원칙을 이름으로 부르는 `no-prose`를 적었습니다.
+
+### 해석한 부분
+
+- 책 버전은 `0.15.51-ko.1`입니다. 운영자가 책 버전을 pstack 버전 더하기 `-ko.N`이라고 지정했습니다.
+- `no-prose` 3단계는 과제마다 객관적 루브릭을 말하고, Eval 플레이북은 루브릭을 심사자가 채점할 주관적 차원에만 쓰라고 합니다. 책은 두 문장을 한 규칙으로 합치지 않았습니다. `no-prose`는 Eval의 눈가림과 채점 위생을 따르라고도 하므로, 결정적 검사가 판정을 내면 심사자를 건너뛰는 문장은 그 위생에 속합니다. 스킬 본문 3.5는 그래도 다른 벤더의 심사 모델을 이름 붙입니다. 절은 그 문장을 빼지 않았습니다.
+- `no-prose`의 "호출자가 감사만 부탁했고 여러 문서에 걸쳐 파일을 쳐 냈으면"은 원문의 and를 두 조건이 함께 있을 때로 읽었습니다.
+- 안내서 9장은 이 시험을 `3-arm blinded ablation`이라고 하고, 스킬은 조건 A, B, C로 적습니다. 책은 둘 다 적었습니다.
+- 관찰자 효과와 "판단보다 먼저 루브릭을 의심하라"는 `eval.md`에 없고 안내서 9장에 남아 있습니다. Eval 절은 그 두 문장을 안내서의 말로 남겼고, `eval.md`에서 지운 문장은 되돌리지 않았습니다.
+- 눈가림 목록은 연쇄를 코드 모양으로 채점하라고 하고, 6단계는 실제로 읽은 파일과 출력의 모양으로 채점하라고 합니다. 책은 두 문장을 한쪽으로 합치지 않았습니다.
+- `references/recipes.md`의 `/reframe` 한 줄은 자리표시자입니다. 레시피 장의 코드 블록은 안내서 2장의 예를 유지했습니다.
+
+### 실행한 검사
+
+- `PSTACK_SRC=/tmp/cursor-plugins/pstack bun tools/check.mjs`: 스킬 60개와 플레이북 22개의 절 존재, 용어 병기 짝 28개, dark palette 25색 25대비, epubcheck 오류 0, 경고 0.
+- `CHROME_PATH=/usr/bin/google-chrome bun tools/check-layout.mjs`: 390px에서 가로 넘침 없음.
+- `CHROME_PATH=/usr/bin/google-chrome bun tools/build.mjs`: `pstack-guide-0.15.51-ko.1.epub`, `pstack-guide-0.15.51-ko.1.pdf` (461쪽, 0.15.50-ko.1은 453쪽).
+- `bun tools/pdf-inspect.mjs dist/pstack-guide-0.15.51-ko.1.pdf /tmp/pdf-inspect-01551 2,10,300`: 461쪽, 개요 617항목, 한글 193039자, replacement 0, em dash 0.

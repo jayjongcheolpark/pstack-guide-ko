@@ -46,7 +46,7 @@
 /reframe the settings page saves some fields right away and others only on submit, and people lose edits.
 ```
 
-안내서 2장의 예입니다. 자기 설명과 파일에 먼저 칩니다. 설명이 둘 이상의 문제를 가리킬 수 있으면 후보 두세 개를 가르는 신호와 함께 나열하고 가장 그럴듯한 것을 고릅니다. 그다음 만들 것을 얼마나 바꾸는지로 순위를 매긴 전문가 용어 8개에서 12개를, 링크를 확인한 실제 프로젝트와 함께 줍니다. 이웃 분야 2개나 3개에서 말을 빌리고 비유가 어디서 깨지는지 말한 뒤, 새 말로 설명을 다시 씁니다. 다시 쓴 것을 보내거나 그것에 `/sharpen`을 칩니다. → [`reframe`](setup.md#skill-reframe)
+레시피는 `/reframe <what you're building, in your own words>`입니다. 안내서 2장의 예입니다. 자기 설명과 파일에 먼저 칩니다. 설명이 둘 이상의 문제를 가리킬 수 있으면 후보 두세 개를 가르는 신호와 함께 나열하고 가장 그럴듯한 것을 고릅니다. 그다음 만들 것을 얼마나 바꾸는지로 순위를 매긴 전문가 용어 8개에서 12개를, 링크를 확인한 실제 프로젝트와 함께 줍니다. 이웃 분야 2개나 3개에서 말을 빌리고 비유가 어디서 깨지는지 말한 뒤, 새 말로 설명을 다시 씁니다. 다시 쓴 것을 보내거나 그것에 `/sharpen`을 칩니다. → [`reframe`](setup.md#skill-reframe)
 
 **고르기 전에 프로토타입.**
 
@@ -135,6 +135,14 @@ TLA+ 모델에서 생성한 Mermaid statechart를 받습니다. 차트는 규칙
 ```
 
 수정은 저장소에 아키텍처, 타입, 린트, 테스트로 들어가고, 다음 에이전트는 그 실수를 못 합니다. → [`correct`](personal.md#skill-correct)
+
+**에이전트가 읽는 글을 쳐 내기.**
+
+```text
+/no-prose <dir or repo>
+```
+
+레시피는 `/no-prose <dir or repo>`입니다. 에이전트가 읽는 마크다운을 감사하고, 강제할 수 있는 규칙은 코드와 린트로 인코딩하고, 나머지는 눈가림 ablation으로 쳐 냅니다. → [`no-prose`](personal.md#skill-no-prose)
 
 **자리를 비운 동안 정직하게 유지하기.**
 

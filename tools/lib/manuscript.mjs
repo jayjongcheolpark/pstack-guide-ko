@@ -13,8 +13,8 @@ import { renderFlow } from "./flow.mjs";
 
 export const SOURCE = {
   repo: "https://github.com/cursor/plugins",
-  sha: "eb55343ae3a4756eb49fee9367d1e870992414b4",
-  version: "0.15.50",
+  sha: "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  version: "0.15.51",
   dir: "pstack",
 };
 // The book version starts from the pstack version it covers. A book-only fix, while
@@ -28,10 +28,10 @@ export const srcUrl = (path) => `${SOURCE.repo}/blob/${SOURCE.sha}/${SOURCE.dir}
 
 export const BOOK = {
   title: "pstack 가이드",
-  subtitle: "Cursor 플러그인 스킬 59종 해설",
+  subtitle: "Cursor 플러그인 스킬 60종 해설",
   language: "ko",
   identifier: "urn:uuid:5f6d1c1e-4a0b-4c7e-9a52-7d1b3c0e9a11",
-  date: "2026-12-01",
+  date: "2026-12-04",
 };
 
 // Worked examples written for this book (not from the source) open with this label.

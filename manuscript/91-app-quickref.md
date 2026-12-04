@@ -2,9 +2,9 @@
 
 원문: {{src:README.md}} {{src:skills/poteto-mode/SKILL.md}} {{src:skills/poteto-help/SKILL.md}}
 
-이 표는 pstack 0.15.50(커밋 `eb55343`)의 스킬 59개, 에이전트 2개, `poteto-mode` 플레이북 22개를 한곳에 모았습니다. 트리거 문구는 각 스킬의 `description`에 있는 문구를 그대로 두었고(`no-comments`처럼 `description`에 없는 곳은 `poteto-mode`의 규칙(non-negotiable)을 적었고), 영어 원문이 없는 곳(원칙(principle) 스킬 등)은 "언제 적용하는가"를 한국어로 적었습니다. 플레이북 표의 용도는 README의 플레이북 표를 옮겼고, 따옴표 안의 말은 `poteto-help`가 그 플레이북을 바로 부르는 말로 적은 것입니다. 이름을 누르면 해당 절로 갑니다.
+이 표는 pstack 0.15.51(커밋 `aa9d1df`)의 스킬 60개, 에이전트 2개, `poteto-mode` 플레이북 22개를 한곳에 모았습니다. 트리거 문구는 각 스킬의 `description`에 있는 문구를 그대로 두었고(`no-comments`처럼 `description`에 없는 곳은 `poteto-mode`의 규칙(non-negotiable)을 적었고), 영어 원문이 없는 곳(원칙(principle) 스킬 등)은 "언제 적용하는가"를 한국어로 적었습니다. 플레이북 표의 용도는 README의 플레이북 표를 옮겼고, 따옴표 안의 말은 `poteto-help`가 그 플레이북을 바로 부르는 말로 적은 것입니다. 이름을 누르면 해당 절로 갑니다.
 
-## 일반 스킬 35개
+## 일반 스킬 36개
 
 | 스킬 | 한 줄 목적 | 트리거 문구 |
 | --- | --- | --- |
@@ -40,6 +40,7 @@
 | [`automate-me`](personal.md#skill-automate-me) | 자신의 작업 방식에서 `-mode` 스킬을 만듦 | "automate me", "create/update/refresh my -mode skill", "turn/capture my preferences or working style into a skill" |
 | [`reflect`](personal.md#skill-reflect) | 대화 기록에서 배운 것을 스킬 수정으로 라우팅 | "reflect", `/reflect` |
 | [`correct`](personal.md#skill-correct) | 되풀이되는 에이전트 실수를 찾아 각각을 불가능하게 만듦 | `/correct` |
+| [`no-prose`](personal.md#skill-no-prose) | 구조화되지 않은 에이전트용 산문을 감사하고, 강제할 수 있는 규칙은 코드, 타입, 린트, 테스트로 바꾸며, 남은 글은 눈가림 ablation으로 쳐 냄 | `/no-prose` |
 | [`show-me-your-work`](personal.md#skill-show-me-your-work) | 오래 걸리거나 무인인 작업의 결정 기록을 TSV로 남김 | `/show-me-your-work`, 자율 또는 여러 단계 실행, 사람이 자리를 뜬 뒤 검토하는 작업 |
 | [`bro`](utility.md#skill-bro) | 마지막 메시지를 전문 용어 없이 다시 말함 | `/bro` |
 | [`make-bot-ui`](benny.md#skill-make-bot-ui) | 웹훅으로 Grok Bot을 깨우는 버튼이 있는 UI를 만듦 | 커스텀 UI(페이지, 대시보드, 버튼)로 Grok Bot을 깨울 때, 웹훅 발신자 키가 필요할 때, Tailscale로 노출할 때 |
@@ -137,6 +138,7 @@ README의 "모든 스킬" 표가 스킬마다 붙인 한 줄 설명입니다(원
 | `/setup-pstack` | pstack이 역할별로 쓸 모델을 고르고 싶을 때. 모델을 감지하고 설정 규칙을 씀 |
 | `/reflect` | 긴 작업이 끝났고 그 레시피를 스킬 수정으로 남기고 싶을 때 |
 | `/correct` | 같은 실수로 에이전트를 계속 고치고 있을 때. 이력에서 실수 부류를 찾고, 통하는 가장 높은 수준(아키텍처, 그다음 타입, 린트와 CI, 그다음 테스트, 문서는 마지막)에서 고치고, 규칙마다 무엇이 강제하는지를 짝지은 표를 유지 |
+| `/no-prose` | 에이전트가 읽는 마크다운의 부풀음을 줄이고 싶을 때. 문서, 규칙, 스킬을 목록으로 만들고, 강제할 수 있는 주장은 코드, 타입, 린트, 테스트로 바꾸고, 죽은 산문을 지우며, 눈가림 ablation에 실패한 남은 글을 빼 냄 |
 | `/teach` | 변경이나 서브시스템을 요약이 아니라 실제로 이해하고 싶을 때. `how`와 `why`를 돌려 그림을 한 장씩 쌓아 가며 평이한 설명 하나로 엮음 |
 | `/tdd` | 버그를 고치는데 값싼 로컬 테스트 경로가 있을 때. 실패하는 테스트를 먼저, 그다음 수정 |
 | `/benchmark-checklist` | 벤치마크를 돌렸거나 속도 향상이나 회귀를 측정했을 때. 보고하거나 그 숫자로 행동하기 전에 숫자(제한 요인, 조율, 오류, 반복 실행, 종단 관련성)를 걸러 냄 |
